@@ -1,0 +1,7 @@
+id: graph.unique-ids
+check: unique-ids
+severity: error
+core: false
+enforces: Every document id is unique across the project
+next_action: fix_here
+emits: [graph.duplicate-id]

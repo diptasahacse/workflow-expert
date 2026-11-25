@@ -1,0 +1,7 @@
+id: schema.valid
+check: schema-valid
+severity: error
+core: false
+enforces: Documents declare a known schema version and satisfy that schema
+next_action: fix_here
+emits: [schema.missing-version, schema.unknown, schema.invalid]

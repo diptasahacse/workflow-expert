@@ -12,3 +12,8 @@ var Version string
 //
 //go:embed schemas/*.json
 var Schemas embed.FS
+
+// Rules holds the declarative rule files, rules/<id>.yaml.
+//
+//go:embed rules/*.yaml
+var Rules embed.FS

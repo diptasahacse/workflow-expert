@@ -106,6 +106,12 @@ func Parse(p string, data []byte) (Doc, error) {
 // LoadDirs loads every .md file under each of dirs (relative to root), skipping
 // INDEX.md and README.md. Unparseable files become doc.parse findings.
 func LoadDirs(root string, dirs []string) ([]Doc, []finding.Finding) {
+	return LoadDirsFilter(root, dirs, nil)
+}
+
+// LoadDirsFilter is LoadDirs, but files for which skip(rel) is true (rel is the
+// slash-separated path relative to root) are never read or parsed.
+func LoadDirsFilter(root string, dirs []string, skip func(rel string) bool) ([]Doc, []finding.Finding) {
 	var paths []string
 	for _, d := range dirs {
 		base := filepath.Join(root, filepath.FromSlash(d))
@@ -121,7 +127,11 @@ func LoadDirs(root string, dirs []string) ([]Doc, []finding.Finding) {
 			if rerr != nil {
 				return nil
 			}
-			paths = append(paths, path.Clean(filepath.ToSlash(rel)))
+			rel = path.Clean(filepath.ToSlash(rel))
+			if skip != nil && skip(rel) {
+				return nil
+			}
+			paths = append(paths, rel)
 			return nil
 		})
 	}
