@@ -21,6 +21,7 @@ func TestVisionSchema(t *testing.T)         { checkPair(t, "vision", "size") }
 func TestPlanSchema(t *testing.T)           { checkPair(t, "plan", "level") }
 func TestApprovalRecordSchema(t *testing.T) { checkPair(t, "approval", "commit") }
 func TestRoleSchema(t *testing.T)           { checkPair(t, "role", "never") }
+func TestNoteSchema(t *testing.T)           { checkPair(t, "note", "kind") }
 
 func TestApprovedByMissingRef(t *testing.T) {
 	p := "testdata/decision_approved_by_no_ref.md"

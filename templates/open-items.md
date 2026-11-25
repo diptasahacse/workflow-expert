@@ -1,8 +1,15 @@
-<!-- Template for a vision's open-items.md. It is a plain checklist with no front matter and no schema.
-It is not a schema-typed document, so when copying keep it out of directories the checker scans unless it sits beside its vision. -->
+---
+schema: note@1
+id: N-000
+title: Open items
+kind: open-items
+vision: V-000
+---
+
+<!-- Copy to docs/<domain>/<module>/vision/open-items.md, set a unique id N-NNN and the id of its vision. Must be empty at the exit gate. -->
 
 # Open items
 
-Every item needs an owner and, if parked, a named later stage and a deadline. The vision cannot exit with an item open.
+Mirrors the vision's open_items list; the two must agree. Park only with a named later stage and deadline.
 
 - [ ] Item: what is unresolved | owner | stage and deadline

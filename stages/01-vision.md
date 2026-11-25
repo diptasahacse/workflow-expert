@@ -38,13 +38,17 @@ Light only if ALL hold: it touches one module; it changes no schema, public API 
 
 ## Files
 
-- `vision.md` (schema `vision@1`)
-- `interview-log.md`
-- `assumptions.md`
-- `scenarios.md`
-- `decisions.md` (generated index of linked decisions, not hand-edited)
-- `open-items.md` (see `templates/open-items.md`)
-- `release-note-faq.md` (full mode only)
+All live under `docs/<domain>/<module>/vision/`. Every file has front matter, so the checker can validate it.
+
+- `vision.md` (schema `vision@1`; template `templates/vision.md`)
+- Auxiliary files, each a `note@1` document with `kind` and `vision` (the id of its vision) set, and a unique `N-...` id:
+  - `interview-log.md` (`kind: interview-log`; template `templates/interview-log.md`)
+  - `assumptions.md` (`kind: assumptions`; template `templates/assumptions.md`)
+  - `scenarios.md` (`kind: scenarios`; template `templates/scenarios.md`)
+  - `open-items.md` (`kind: open-items`; template `templates/open-items.md`)
+  - `release-note-faq.md` (`kind: release-note-faq`; full mode only; template `templates/release-note-faq.md`)
+- There is no separate decisions file in Phase 0: the vision's `decisions` front matter list is the index of its decisions (a generated per-vision index is a later-phase feature).
+- The count of `open_items` in `vision.md` and the entries in `open-items.md` must agree.
 
 ## Front matter of `vision.md` (`vision@1`)
 
@@ -55,8 +59,8 @@ Required: `schema`, `id`, `title`, `status`, `size`, `open_items`, `parked_for_p
 | `schema: vision@1`, `id` (`V-...`), `title` | V1/V2, when the file is created |
 | `status` | `draft` throughout the stage; `approved` only through the approval flow, never by an agent; later `superseded` or `abandoned` (never deleted) |
 | `size` | at V1/V2 once the user confirms light or full; revisited if signals change |
-| `open_items` | updated on every open question; must be empty at V8 |
+| `open_items` | updated on every open question, matching `open-items.md`; must be empty at V8 |
 | `parked_for_plan` | each time a technology or API choice is deferred; carried to the plan stage |
-| `decisions` | each time a decision (`D-NNN`) is linked; mirrors the generated `decisions.md` |
+| `decisions` | each time a decision (`D-NNN`) is linked |
 
 Start from `templates/vision.md`. Run `wf check` before every commit.
