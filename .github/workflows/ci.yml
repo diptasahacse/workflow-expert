@@ -40,6 +40,11 @@ jobs:
       - name: Built binary reports its version
         shell: bash
         run: ./dist/${{ matrix.bin }} version
+      # Approval records are verified with git's SSH signature check, which
+      # needs the allowed-signers file (the owner creates it; see README).
+      - name: Configure allowed signers
+        shell: bash
+        run: if [ -f workflow/allowed_signers ]; then git config --local gpg.ssh.allowedSignersFile workflow/allowed_signers; fi
       - name: Self-check (blocking)
         shell: bash
         run: ./dist/${{ matrix.bin }} check --root . --mode local

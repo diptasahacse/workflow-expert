@@ -2,6 +2,6 @@ id: approval.valid
 check: approval-valid
 severity: error
 core: true
-enforces: Approved documents need an approval record whose commit carries a verified signature by a key of the right role
+enforces: An approved document needs an approval record whose commit is signed by a key listed for the role named in the record
 next_action: decision_needed
 emits: [approval.invalid]

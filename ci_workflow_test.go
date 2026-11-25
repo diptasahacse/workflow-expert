@@ -111,3 +111,55 @@ func TestCIWorkflowStructure(t *testing.T) {
 		t.Error("the --mode ci step must have continue-on-error: true")
 	}
 }
+
+func TestCIWorkflowStepOrder(t *testing.T) {
+	wf, _ := loadCI(t)
+	steps := wf.Jobs["ci"].Steps
+	idx := func(pred func(ciStep) bool) int {
+		for i, s := range steps {
+			if pred(s) {
+				return i
+			}
+		}
+		return -1
+	}
+	runHas := func(subs ...string) func(ciStep) bool {
+		return func(s ciStep) bool {
+			for _, sub := range subs {
+				if !strings.Contains(s.Run, sub) {
+					return false
+				}
+			}
+			return true
+		}
+	}
+	signers := idx(runHas("if [ -f workflow/allowed_signers ]", "git config --local gpg.ssh.allowedSignersFile workflow/allowed_signers"))
+	vet := idx(runHas("go vet"))
+	test := idx(runHas("go test"))
+	build := idx(runHas("go build"))
+	local := idx(runHas("check", "--mode local"))
+	ci := idx(runHas("check", "--mode ci"))
+	order := []struct {
+		name string
+		i    int
+	}{{"go vet", vet}, {"go test", test}, {"go build", build}, {"check --mode local", local}, {"check --mode ci", ci}}
+	for k, o := range order {
+		if o.i < 0 {
+			t.Fatalf("missing step %s", o.name)
+		}
+		if k > 0 && order[k-1].i >= o.i {
+			t.Errorf("step %s must come after %s", o.name, order[k-1].name)
+		}
+	}
+	if signers < 0 {
+		t.Fatal("missing step that configures gpg.ssh.allowedSignersFile from workflow/allowed_signers")
+	}
+	if signers >= local {
+		t.Error("the allowed-signers step must run before the --mode local check")
+	}
+	for _, i := range []int{local, ci} {
+		if !strings.HasPrefix(strings.TrimSpace(steps[i].Run), "./dist/") {
+			t.Errorf("check step %q must run the built binary under ./dist/", steps[i].Run)
+		}
+	}
+}

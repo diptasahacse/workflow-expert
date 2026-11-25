@@ -4,7 +4,7 @@ A vision says what, why, for whom and under which constraints. Nothing is built 
 
 ## How to start
 
-1. Run `wf status`, then `wf next`. Follow the action it names.
+1. Run `wf status`, then `wf next`. Follow the action it names. Caveat (Phase 0): `wf next` cannot yet tell whether the interview is complete or whether the reviewers have run, so follow the step list below rather than `wf next` alone.
 2. Roles that run for each size are listed in `stages/roles-table.yaml` (the source of truth). Role ids: `interviewer` (author), `impact-analyst` and `vision-reviewer-architecture` (reviewers, full mode).
 3. Every question to the user has options, a recommendation, a free-text option and "help me decide" (teach, narrow, recommend; park only with a named later stage and a deadline). Nothing is ever chosen for the user.
 4. If something is not covered, stop and raise an upstream issue. Do not guess.
