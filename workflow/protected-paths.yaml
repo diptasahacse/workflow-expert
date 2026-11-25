@@ -1,0 +1,8 @@
+patterns:
+  - workflow/roles.yaml
+  - workflow/config.yaml
+  - workflow/protected-paths.yaml
+  - rules/**
+  - schemas/**
+  - checker/**
+  - docs/decisions/**
