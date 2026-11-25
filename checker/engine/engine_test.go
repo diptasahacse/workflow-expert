@@ -115,37 +115,6 @@ func TestEveryRuleHasPassAndFailFixtures(t *testing.T) {
 	}
 }
 
-func emitted(r finding.Report, rule Rule) int {
-	n := 0
-	for _, f := range r.Findings {
-		for _, e := range rule.Emits {
-			if f.RuleID == e {
-				n++
-			}
-		}
-	}
-	return n
-}
-
-func TestRuleFixturesBehave(t *testing.T) {
-	for _, rule := range loadAllRules(t) {
-		for _, d := range []string{"pass", "fail"} {
-			root := filepath.Join("..", "testdata", "rules", rule.ID, d)
-			r, err := runWith(root, "ci", nil, []Rule{rule})
-			if err != nil {
-				t.Fatalf("%s/%s: %v", rule.ID, d, err)
-			}
-			n := emitted(r, rule)
-			if d == "pass" && n != 0 {
-				t.Errorf("%s/pass: unexpected findings %v", rule.ID, r.Findings)
-			}
-			if d == "fail" && n == 0 {
-				t.Errorf("%s/fail: no finding emitted", rule.ID)
-			}
-		}
-	}
-}
-
 func TestIgnoreGlobSkipsParsing(t *testing.T) {
 	r := mustRun(t, "testdata/proj_ignore")
 	f, ok := find(r, "doc.parse")

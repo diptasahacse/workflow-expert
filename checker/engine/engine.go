@@ -177,7 +177,12 @@ func runWith(root, mode string, changed []string, rules []Rule) (finding.Report,
 		known[r.ID] = r
 	}
 	disabled := map[string]bool{}
+	seen := map[string]bool{}
 	for _, id := range cfg.Disable {
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
 		r, ok := known[id]
 		switch {
 		case !ok:
@@ -190,10 +195,23 @@ func runWith(root, mode string, changed []string, rules []Rule) (finding.Report,
 			disabled[id] = true
 		}
 	}
+	// sevOverride holds only valid overrides for known, tunable rules.
+	sevOverride := map[string]string{}
 	for _, id := range sortedKeys(cfg.Severity) {
-		if _, ok := known[id]; !ok {
+		sev := cfg.Severity[id]
+		r, ok := known[id]
+		switch {
+		case !ok:
 			out = append(out, configFinding("config.unknown-rule", finding.SevWarn, finding.FixHere,
 				fmt.Sprintf("config sets severity for unknown rule %q", id)))
+		case sev != "error" && sev != "warn":
+			out = append(out, configFinding("config.invalid-severity", finding.SevError, finding.FixHere,
+				fmt.Sprintf("config sets severity of rule %q to %q; allowed values are \"error\" and \"warn\"", id, sev)))
+		case r.Core:
+			out = append(out, configFinding("config.core-rule-override", finding.SevError, finding.DecisionNeeded,
+				fmt.Sprintf("config tries to change the severity of core rule %q; core rules cannot be overridden", id)))
+		default:
+			sevOverride[id] = sev
 		}
 	}
 
@@ -209,7 +227,7 @@ func runWith(root, mode string, changed []string, rules []Rule) (finding.Report,
 			if len(emits) > 0 && !emits[f.RuleID] {
 				continue
 			}
-			out = append(out, stamp(f, r, cfg))
+			out = append(out, stamp(f, r, sevOverride))
 		}
 	}
 
@@ -226,8 +244,8 @@ func runWith(root, mode string, changed []string, rules []Rule) (finding.Report,
 	return finding.Report{Mode: mode, Findings: out, NotVerified: append([]string(nil), notVerified...)}, nil
 }
 
-func stamp(f finding.Finding, r Rule, cfg Config) finding.Finding {
-	if s, ok := cfg.Severity[r.ID]; ok && s != "" {
+func stamp(f finding.Finding, r Rule, sevOverride map[string]string) finding.Finding {
+	if s, ok := sevOverride[r.ID]; ok {
 		f.Severity = finding.Severity(s)
 	} else if r.Severity != "" {
 		f.Severity = finding.Severity(r.Severity)
