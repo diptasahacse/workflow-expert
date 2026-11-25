@@ -1,8 +1,17 @@
+# Paths in the kit repository that need a verified approval record to change
+# (precommit and ci modes). The effective list is the checker's defaults
+# (workflow/**) plus these. Approved and superseded documents are protected by
+# their status at the base revision, not by a path pattern.
 patterns:
-  - workflow/roles.yaml
-  - workflow/config.yaml
-  - workflow/protected-paths.yaml
   - rules/**
   - schemas/**
   - checker/**
-  - docs/decisions/**
+  - cmd/**
+  - kit.go
+  - go.mod
+  - go.sum
+  - stages/**
+  - roles/**
+  - skills/**
+  - templates/**
+  - .github/**

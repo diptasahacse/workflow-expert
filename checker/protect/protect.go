@@ -18,15 +18,11 @@ import (
 // patternsPath is the project's pattern file, relative to the project root.
 const patternsPath = "workflow/protected-paths.yaml"
 
-// DefaultPatterns apply when a project has no workflow/protected-paths.yaml.
+// DefaultPatterns always apply; a project's workflow/protected-paths.yaml can
+// only add to them. The installed kit lives under workflow/. Approved and
+// superseded documents are protected by status (see the engine), not by path.
 var DefaultPatterns = []string{
-	"workflow/roles.yaml",
-	"workflow/config.yaml",
-	"workflow/protected-paths.yaml",
-	"rules/**",
-	"schemas/**",
-	"checker/**",
-	"docs/decisions/**",
+	"workflow/**",
 }
 
 // Matches reports whether the changed path is covered by pattern. Paths that

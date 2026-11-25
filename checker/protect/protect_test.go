@@ -32,8 +32,8 @@ func TestLoadPatterns(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(got, DefaultPatterns) {
 		t.Fatalf("missing file: %v %v", got, err)
 	}
-	if len(DefaultPatterns) != 7 {
-		t.Fatalf("want 7 default patterns, got %d", len(DefaultPatterns))
+	if !reflect.DeepEqual(DefaultPatterns, []string{"workflow/**"}) {
+		t.Fatalf("defaults must be exactly workflow/**, got %v", DefaultPatterns)
 	}
 	write := func(s string) {
 		t.Helper()
@@ -57,15 +57,25 @@ func TestLoadPatterns(t *testing.T) {
 	}
 }
 
-func TestKitProtectedPathsFileMatchesDefaults(t *testing.T) {
+func TestKitProtectedPathsFileCoversKit(t *testing.T) {
 	got, err := LoadPatterns(filepath.Join("..", ".."))
-	if err != nil || !reflect.DeepEqual(got, DefaultPatterns) {
-		t.Fatalf("kit file differs from defaults: %v %v", got, err)
+	if err != nil {
+		t.Fatal(err)
+	}
+	have := map[string]bool{}
+	for _, p := range got {
+		have[p] = true
+	}
+	for _, want := range []string{"workflow/**", "rules/**", "schemas/**", "checker/**", "cmd/**", "kit.go", "go.mod", "go.sum",
+		"stages/**", "roles/**", "skills/**", "templates/**", ".github/**"} {
+		if !have[want] {
+			t.Errorf("kit protected paths miss %q: %v", want, got)
+		}
 	}
 }
 
 func TestParsePatternsUnionsWithDefaults(t *testing.T) {
-	got, err := ParsePatterns([]byte("patterns: [only/**, RULES/**]\n"))
+	got, err := ParsePatterns([]byte("patterns: [only/**, WORKFLOW/**]\n"))
 	if err != nil {
 		t.Fatal(err)
 	}

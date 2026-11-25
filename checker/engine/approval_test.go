@@ -25,11 +25,12 @@ const (
 //   - ls-tree / show: serve the trust-anchor files at the base revision from
 //     base (path -> content), or from the working tree under mirror when set.
 type fakeGit struct {
-	base   map[string]string
-	mirror string
-	sigs   map[string]string
-	calls  [][]string
-	err    error // returned by every ls-tree when set
+	base    map[string]string
+	mirror  string
+	sigs    map[string]string
+	calls   [][]string
+	err     error // returned by every ls-tree when set
+	showErr error // returned by every show when set
 }
 
 func (f *fakeGit) baseFile(path string) (string, bool) {
@@ -54,6 +55,9 @@ func (f *fakeGit) Run(dir string, args ...string) (string, error) {
 		}
 		return "", nil
 	case "show":
+		if f.showErr != nil {
+			return "", f.showErr
+		}
 		path := args[1][strings.Index(args[1], ":")+1:]
 		if s, ok := f.baseFile(path); ok {
 			return s, nil
@@ -336,16 +340,16 @@ func TestTraversalChangeIsProtected(t *testing.T) {
 func TestPatternsFallBackToDefaultsAndOnlyAdd(t *testing.T) {
 	root := t.TempDir()
 	f := useMirrorGit(t, root)
-	r, _ := Run(root, "ci", []string{"schemas/x.json"})
+	r, _ := Run(root, "ci", []string{"workflow/x.json"})
 	if !hasRule(r, "protect.changed") {
-		t.Fatal("default patterns should protect schemas/**")
+		t.Fatal("default patterns should protect workflow/**")
 	}
-	if len(protect.DefaultPatterns) != 7 {
+	if len(protect.DefaultPatterns) != 1 {
 		t.Fatal("defaults changed")
 	}
 	put(t, root, "workflow/protected-paths.yaml", "patterns: [only/**]\n")
-	r, _ = Run(root, "ci", []string{"schemas/x.json", "only/a", "free/b"})
-	if got := locs(r, "protect.changed"); len(got) != 2 || got[0] != "only/a" || got[1] != "schemas/x.json" {
+	r, _ = Run(root, "ci", []string{"workflow/x.json", "only/a", "free/b"})
+	if got := locs(r, "protect.changed"); len(got) != 2 || got[0] != "only/a" || got[1] != "workflow/x.json" {
 		t.Fatalf("custom patterns add to defaults: %v", r.Findings)
 	}
 	put(t, root, "workflow/protected-paths.yaml", "patterns: nope\n")
@@ -359,7 +363,7 @@ func TestApprovalAndProtectRulesAreCore(t *testing.T) {
 	useFakeGit(t)
 	root := tempWithConfig(t, "disable: [approval.valid]\nseverity:\n  protect.paths: warn\n")
 	put(t, root, "docs/decisions/D-001.md", decisionDoc("D-001", "approved"))
-	r, err := Run(root, "ci", []string{"rules/x.yaml"})
+	r, err := Run(root, "ci", []string{"workflow/x.yaml"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -434,15 +438,15 @@ func TestAttackHeadPatternsCannotRemoveProtection(t *testing.T) {
 func TestBaseFileAbsentMeansEmptyRolesAndDefaultPatterns(t *testing.T) {
 	f := useFakeGit(t) // empty base
 	root := approvedProject(t, recordDoc("AP-001", "D-001", "tech-lead", goodCommit))
-	r, err := Run(root, "precommit", []string{"docs/decisions/D-001.md"})
+	r, err := Run(root, "precommit", []string{"docs/decisions/D-001.md", "workflow/x.yaml"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !hasRule(r, "approval.invalid") {
 		t.Fatal("empty roles must fail approved docs")
 	}
-	if got := locs(r, "protect.changed"); len(got) != 1 {
-		t.Fatalf("default patterns must apply: %v", r.Findings)
+	if got := locs(r, "protect.changed"); len(got) != 1 || got[0] != "workflow/x.yaml" {
+		t.Fatalf("default patterns must apply and a doc absent at base is not protected: %v", r.Findings)
 	}
 	if got := strings.Join(f.calls[0], " "); got != "ls-tree -r --name-only HEAD -- workflow/roles.yaml" {
 		t.Fatalf("precommit default base must be HEAD: %s", got)

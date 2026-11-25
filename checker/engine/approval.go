@@ -44,7 +44,7 @@ func ApprovedIDs(root string) (map[string]bool, error) {
 	if err != nil {
 		return nil, err
 	}
-	all, _ := doc.LoadDirsFilter(root, []string{"docs", "roles"}, nil)
+	all, _ := doc.LoadDirsFilter(root, ScanDirs, nil)
 	g := NewGit()
 	ids := map[string]bool{}
 	for _, d := range all {
@@ -65,7 +65,7 @@ func LoadGraph(root string) (*graph.Graph, error) {
 	if err != nil {
 		return nil, err
 	}
-	docs, _ := doc.LoadDirsFilter(root, []string{"docs", "roles"}, ignoreFunc(cfg))
+	docs, _ := doc.LoadDirsFilter(root, ScanDirs, ignoreFunc(cfg))
 	g, _ := graph.Build(docs)
 	return g, nil
 }
@@ -139,22 +139,70 @@ func checkProtectedPaths(c *Context) []finding.Finding {
 			break
 		}
 	}
+	if approved {
+		return nil
+	}
 	var out []finding.Finding
 	for _, p := range c.Changed {
+		why := ""
 		for _, pat := range c.Patterns {
-			if !protect.Matches(p, pat) {
-				continue
+			if protect.Matches(p, pat) {
+				why = fmt.Sprintf("pattern %q", pat)
+				break
 			}
-			if !approved {
-				out = append(out, finding.Finding{
-					RuleID:   "protect.changed",
-					Severity: finding.SevError,
-					Location: p,
-					Message:  fmt.Sprintf("protected path %q (pattern %q) changed without a verified approval record in the same change", p, pat),
-				})
-			}
-			break
+		}
+		if why == "" {
+			why = protectedByStatus(c, p)
+		}
+		if why != "" {
+			out = append(out, finding.Finding{
+				RuleID:   "protect.changed",
+				Severity: finding.SevError,
+				Location: p,
+				Message:  fmt.Sprintf("protected path %q (%s) changed without a verified approval record in the same change", p, why),
+			})
 		}
 	}
 	return out
+}
+
+// isDocPath reports whether p is a path the engine loads as a document: a .md
+// file under one of ScanDirs, other than INDEX.md and README.md.
+func isDocPath(p string) bool {
+	n := normPath(p)
+	if !strings.HasSuffix(n, ".md") || strings.HasSuffix(n, "/index.md") || strings.HasSuffix(n, "/readme.md") {
+		return false
+	}
+	for _, d := range ScanDirs {
+		if strings.HasPrefix(n, strings.ToLower(d)+"/") {
+			return true
+		}
+	}
+	return false
+}
+
+// protectedByStatus reports why the changed document path p is protected by
+// its status at the base revision, or "" when it is not. A document whose base
+// version is approved or superseded is protected; a base version that cannot
+// be read or parsed is protected (fail closed); a path absent at base (a new
+// file) is not.
+func protectedByStatus(c *Context, p string) string {
+	if c.Base == "" || !isDocPath(p) {
+		return ""
+	}
+	data, ok, err := readAtBase(c.Git, c.Root, c.Base, p)
+	if err != nil {
+		return fmt.Sprintf("base version unreadable, protected fail-closed: %v", err)
+	}
+	if !ok {
+		return ""
+	}
+	d, err := doc.Parse(p, data)
+	if err != nil {
+		return fmt.Sprintf("base version at %s cannot be parsed, protected fail-closed: %v", c.Base, err)
+	}
+	if st := d.String("status"); st == "approved" || st == "superseded" {
+		return fmt.Sprintf("status %q at base %s", st, c.Base)
+	}
+	return ""
 }
