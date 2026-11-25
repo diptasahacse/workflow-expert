@@ -2,7 +2,7 @@
 schema: decision@1
 id: D-000
 title: Short title of the decision
-status: draft
+status: proposed
 tier: minor
 reversibility: reversible
 depends_on: []
@@ -12,7 +12,7 @@ assumptions: []
 ---
 
 <!-- Copy this file to docs/decisions/, change the id to the next free D-NNN and fill it in.
-Agents write decisions only with status proposed. Never set approved yourself: approval is a signed commit by an approver role.
+Agents create new decisions only with status proposed (as set above) and never modify a decision whose status is approved or superseded. Never set approved yourself: approval is a signed commit by an approver role.
 Optional front matter: review_by (YYYY-MM-DD) for evidence-dependent decisions. See skills/core/decision-brief/SKILL.md. -->
 
 # Decision title

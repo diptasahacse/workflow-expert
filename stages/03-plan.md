@@ -32,7 +32,7 @@ The plan says the approach and the reasons. Phase 0 of the kit implements only t
 - **Mandatory major floor.** Irreversible, security, data model, public API, cross-module, anything overriding a global decision. The user can promote any decision to major.
 - **Full decision brief.** Use `skills/core/decision-brief/SKILL.md`: ID, tier, reversibility, dependencies, need, at least 2 real alternatives compared on criteria tied to requirements, recommendation with cited sources, confidence and an unverified flag, cost to reverse, what would make it wrong, drivers, assumptions (tracked in the ledger), consequences, rejected options and why, revisit conditions, and a review-by date for evidence-dependent decisions. See `templates/decision.md`.
 - **Dependencies.** Declare dependencies between decisions. Reversing one marks its dependents "needs review". The plan cannot exit with any left. Foundational decisions are asked first.
-- Agents write new decisions only with `status: proposed`, and never edit existing decisions (`docs/decisions/**` is protected).
+- Agents write new decisions only with `status: proposed`, and never edit existing decisions. A decision whose status is `approved` or `superseded` is protected by the checker: changing it needs a verified approval record.
 
 ## Levels and phasing
 
