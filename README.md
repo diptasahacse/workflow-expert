@@ -34,7 +34,7 @@ go build -o wf ./cmd/wf        # on Windows: go build -o wf.exe ./cmd/wf
 ./wf next --root .
 ```
 
-Commands: `check`, `status`, `next`, `version`.
+Commands: `check`, `status`, `next`, `version`. On a project with no vision yet, `wf status` prints `no visions` and `wf next` says to start a vision interview with the `interviewer` role (stage doc `01-vision`, step V1).
 
 Exit codes: `0` pass, `1` findings that fail the check, `2` checker error (bad input, missing files, git problems).
 

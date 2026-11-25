@@ -135,7 +135,7 @@ func TestStatusAndNextOnEmptyProject(t *testing.T) {
 		t.Fatalf("%d %q", code, out)
 	}
 	code, out, _ = run("next", "--root", "testdata/empty")
-	if code != ExitPass || strings.TrimSpace(out) != "kind=none doc=- roles=- reason=no visions" {
+	if code != ExitPass || strings.TrimSpace(out) != "kind=run_roles doc=- roles=interviewer reason=no visions; start a vision interview (stage doc 01-vision, step V1)" {
 		t.Fatalf("%d %q", code, out)
 	}
 }

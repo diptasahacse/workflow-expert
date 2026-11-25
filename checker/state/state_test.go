@@ -122,7 +122,7 @@ func TestStatusText(t *testing.T) {
 
 func TestNextAllEmpty(t *testing.T) {
 	got := NextAll(State{}, table(t))
-	want := []Action{{Kind: "none", Doc: "", Roles: nil, Reason: "no visions"}}
+	want := []Action{{Kind: "run_roles", Doc: "", Roles: []string{"interviewer"}, Reason: "no visions; start a vision interview (stage doc 01-vision, step V1)"}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("%#v", got)
 	}

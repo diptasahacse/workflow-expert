@@ -227,7 +227,8 @@ func Next(v VisionState, table RolesTable) Action {
 // NextAll returns one action per vision, in order.
 func NextAll(s State, table RolesTable) []Action {
 	if len(s.Visions) == 0 {
-		return []Action{{Kind: KindNone, Reason: "no visions"}}
+		return []Action{{Kind: KindRunRoles, Roles: []string{"interviewer"},
+			Reason: "no visions; start a vision interview (stage doc 01-vision, step V1)"}}
 	}
 	out := make([]Action, len(s.Visions))
 	for i, v := range s.Visions {
