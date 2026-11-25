@@ -28,6 +28,7 @@ type Graph struct {
 	byID  map[string]doc.Doc
 	deps  map[string][]string // depends_on edges between known ids, sorted, deduplicated
 	stale []string
+	docs  []doc.Doc // every document with an id, sorted by path
 }
 
 // Get returns the first document for id in sorted-path order.
@@ -35,6 +36,9 @@ func (g *Graph) Get(id string) (doc.Doc, bool) {
 	d, ok := g.byID[id]
 	return d, ok
 }
+
+// Docs returns a copy of every document that has an id, sorted by path.
+func (g *Graph) Docs() []doc.Doc { return append([]doc.Doc(nil), g.docs...) }
 
 // NeedsReview returns the sorted ids of non-superseded documents that depend on a superseded document.
 func (g *Graph) NeedsReview() []string { return g.stale }
@@ -64,7 +68,7 @@ func Build(docs []doc.Doc) (*Graph, []finding.Finding) {
 	}
 	sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].Path < sorted[j].Path })
 
-	g := &Graph{byID: map[string]doc.Doc{}, deps: map[string][]string{}, stale: []string{}}
+	g := &Graph{byID: map[string]doc.Doc{}, deps: map[string][]string{}, stale: []string{}, docs: sorted}
 	paths := map[string][]string{}
 	var ids []string
 	for _, d := range sorted {

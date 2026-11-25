@@ -137,3 +137,19 @@ func TestLongChain(t *testing.T) {
 		t.Fatal(f[0])
 	}
 }
+
+func TestDocsSortedByPathAndCopied(t *testing.T) {
+	g, _ := Build([]doc.Doc{mk("D-002", "approved"), mkAt("docs/x.md", ""), mk("D-001", "approved")})
+	got := g.Docs()
+	if len(got) != 2 || got[0].Path != "docs/D-001.md" || got[1].Path != "docs/D-002.md" {
+		t.Fatal(got)
+	}
+	got[0].Path = "changed"
+	if g.Docs()[0].Path != "docs/D-001.md" {
+		t.Fatal("Docs must return a copy")
+	}
+	empty, _ := Build(nil)
+	if len(empty.Docs()) != 0 {
+		t.Fatal("expected no docs")
+	}
+}
