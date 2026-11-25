@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "role@1",
+  "type": "object",
+  "required": ["schema", "id", "title", "purpose", "stage", "reads", "produces", "never", "checklist", "skills", "report_format", "permissions", "tier"],
+  "properties": {
+    "schema": { "const": "role@1" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "purpose": { "type": "string", "minLength": 1 },
+    "stage": { "type": "string", "minLength": 1 },
+    "reads": { "type": "array", "items": { "type": "string" } },
+    "produces": { "type": "array", "items": { "type": "string" } },
+    "never": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "checklist": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "skills": { "type": "array", "items": { "type": "string" } },
+    "report_format": { "type": "string", "minLength": 1 },
+    "permissions": {
+      "type": "object",
+      "required": ["read", "write"],
+      "properties": {
+        "read": { "type": "array", "items": { "type": "string" } },
+        "write": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "tier": { "enum": ["deep", "standard", "fast"] }
+  },
+  "additionalProperties": true
+}
