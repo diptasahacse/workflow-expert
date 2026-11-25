@@ -21,6 +21,15 @@ var (
 	ErrNoFrontMatter       = errors.New("no front matter")
 	ErrUnclosedFrontMatter = errors.New("unclosed front matter")
 	ErrBadYAML             = errors.New("invalid YAML in front matter")
+	ErrFrontMatterTooLarge = errors.New("front matter larger than 1 MiB")
+)
+
+const (
+	// MaxFrontMatterBytes bounds the front matter read from one document.
+	MaxFrontMatterBytes = 1 << 20
+	// maxNodes bounds the YAML nodes visited while converting front matter,
+	// counting every alias expansion, so alias bombs fail fast.
+	maxNodes = 100000
 )
 
 // Doc is a parsed document.
@@ -83,6 +92,9 @@ func Parse(p string, data []byte) (Doc, error) {
 		}
 		fm.WriteString(line)
 		fm.WriteByte('\n')
+		if fm.Len() > MaxFrontMatterBytes {
+			return Doc{}, ErrFrontMatterTooLarge
+		}
 		rest = after
 	}
 	var root yaml.Node
@@ -94,7 +106,8 @@ func Parse(p string, data []byte) (Doc, error) {
 		if root.Content[0].Kind != yaml.MappingNode {
 			return Doc{}, fmt.Errorf("%w: front matter is not a mapping", ErrBadYAML)
 		}
-		v, err := convert(root.Content[0])
+		budget := maxNodes
+		v, err := convert(root.Content[0], &budget)
 		if err != nil {
 			return Doc{}, fmt.Errorf("%w: %v", ErrBadYAML, err)
 		}
@@ -164,24 +177,35 @@ func LoadDirsFilter(root string, dirs []string, skip func(rel string) bool) ([]D
 // convert turns a YAML node into plain Go values. Dates become strings
 // (2006-01-02, or RFC3339 when a time of day or zone is present) and floats
 // keep their source text, so 1.10 does not become 1.1.
-func convert(n *yaml.Node) (any, error) {
+// budget is decremented for every node visited (aliases count each time they
+// are expanded); running out is an error. Duplicate mapping keys, compared as
+// strings, are an error. Merge keys (<<) are kept as literal keys.
+func convert(n *yaml.Node, budget *int) (any, error) {
+	*budget--
+	if *budget < 0 {
+		return nil, fmt.Errorf("more than %d YAML nodes after alias expansion", maxNodes)
+	}
 	switch n.Kind {
 	case yaml.AliasNode:
-		return convert(n.Alias)
+		return convert(n.Alias, budget)
 	case yaml.MappingNode:
 		m := map[string]any{}
 		for i := 0; i+1 < len(n.Content); i += 2 {
-			v, err := convert(n.Content[i+1])
+			k := n.Content[i].Value
+			if _, dup := m[k]; dup {
+				return nil, fmt.Errorf("duplicate key %q", k)
+			}
+			v, err := convert(n.Content[i+1], budget)
 			if err != nil {
 				return nil, err
 			}
-			m[n.Content[i].Value] = v
+			m[k] = v
 		}
 		return m, nil
 	case yaml.SequenceNode:
 		l := make([]any, 0, len(n.Content))
 		for _, c := range n.Content {
-			v, err := convert(c)
+			v, err := convert(c, budget)
 			if err != nil {
 				return nil, err
 			}
