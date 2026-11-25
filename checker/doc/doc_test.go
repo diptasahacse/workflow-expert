@@ -91,3 +91,25 @@ func TestLoadDirsSkipsIndexAndReportsBadFiles(t *testing.T) {
 		t.Fatalf("%q %q", docs[0].Path, fs[0].Location)
 	}
 }
+
+func TestDatesAndFloatsKeepSourceForm(t *testing.T) {
+	src := "---\nreview_by: 2027-03-01\nquoted: \"2027-03-01\"\nver: 1.10\nn: 3\nstamp: 2027-03-01T10:30:00Z\nm:\n  d: 2027-03-02\nl:\n  - 2027-03-03\n---\n"
+	d, err := Parse("d.md", []byte(src))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for k, want := range map[string]string{"review_by": "2027-03-01", "quoted": "2027-03-01", "ver": "1.10", "n": "3", "stamp": "2027-03-01T10:30:00Z"} {
+		if got, ok := d.Fields[k].(string); k != "n" && (!ok || got != want) {
+			t.Fatalf("%s: %#v", k, d.Fields[k])
+		}
+		if d.String(k) != want {
+			t.Fatalf("%s: String=%q", k, d.String(k))
+		}
+	}
+	if v, ok := d.Fields["m"].(map[string]any)["d"].(string); !ok || v != "2027-03-02" {
+		t.Fatalf("nested map: %#v", d.Fields["m"])
+	}
+	if v, ok := d.Fields["l"].([]any)[0].(string); !ok || v != "2027-03-03" {
+		t.Fatalf("list: %#v", d.Fields["l"])
+	}
+}

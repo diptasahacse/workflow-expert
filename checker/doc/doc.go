@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 
 	"gopkg.in/yaml.v3"
 
@@ -84,12 +85,20 @@ func Parse(p string, data []byte) (Doc, error) {
 		fm.WriteByte('\n')
 		rest = after
 	}
-	fields := map[string]any{}
-	if err := yaml.Unmarshal([]byte(fm.String()), &fields); err != nil {
+	var root yaml.Node
+	if err := yaml.Unmarshal([]byte(fm.String()), &root); err != nil {
 		return Doc{}, fmt.Errorf("%w: %v", ErrBadYAML, err)
 	}
-	if fields == nil {
-		fields = map[string]any{}
+	fields := map[string]any{}
+	if len(root.Content) > 0 {
+		if root.Content[0].Kind != yaml.MappingNode {
+			return Doc{}, fmt.Errorf("%w: front matter is not a mapping", ErrBadYAML)
+		}
+		v, err := convert(root.Content[0])
+		if err != nil {
+			return Doc{}, fmt.Errorf("%w: %v", ErrBadYAML, err)
+		}
+		fields = v.(map[string]any)
 	}
 	return Doc{Path: p, Fields: fields, Body: rest}, nil
 }
@@ -140,4 +149,52 @@ func LoadDirs(root string, dirs []string) ([]Doc, []finding.Finding) {
 		})
 	}
 	return docs, bad
+}
+
+// convert turns a YAML node into plain Go values. Dates become strings
+// (2006-01-02, or RFC3339 when a time of day or zone is present) and floats
+// keep their source text, so 1.10 does not become 1.1.
+func convert(n *yaml.Node) (any, error) {
+	switch n.Kind {
+	case yaml.AliasNode:
+		return convert(n.Alias)
+	case yaml.MappingNode:
+		m := map[string]any{}
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			v, err := convert(n.Content[i+1])
+			if err != nil {
+				return nil, err
+			}
+			m[n.Content[i].Value] = v
+		}
+		return m, nil
+	case yaml.SequenceNode:
+		l := make([]any, 0, len(n.Content))
+		for _, c := range n.Content {
+			v, err := convert(c)
+			if err != nil {
+				return nil, err
+			}
+			l = append(l, v)
+		}
+		return l, nil
+	}
+	switch n.ShortTag() {
+	case "!!float":
+		return n.Value, nil
+	case "!!timestamp":
+		var t time.Time
+		if err := n.Decode(&t); err != nil {
+			return nil, err
+		}
+		if t.Hour() == 0 && t.Minute() == 0 && t.Second() == 0 && t.Nanosecond() == 0 && t.Location() == time.UTC {
+			return t.Format("2006-01-02"), nil
+		}
+		return t.Format(time.RFC3339Nano), nil
+	}
+	var v any
+	if err := n.Decode(&v); err != nil {
+		return nil, err
+	}
+	return v, nil
 }
