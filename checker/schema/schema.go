@@ -7,6 +7,8 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -20,7 +22,6 @@ import (
 
 var (
 	nameRe    = regexp.MustCompile(`^[a-z][a-z0-9-]*@[0-9]+$`)
-	quotedRe  = regexp.MustCompile(`'([^']*)'`)
 	cacheMu   sync.Mutex
 	cache     = map[string]*jsonschema.Schema{}
 	errNoFile = errors.New("no such schema")
@@ -109,24 +110,97 @@ func Validate(d doc.Doc) []finding.Finding {
 		return []finding.Finding{fail(d, "schema.invalid", d.Path+"#", verr.Error())}
 	}
 	var out []finding.Finding
-	collect(d, ve, &out)
+	collect(d, s, inst, ve, &out)
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].Location != out[j].Location {
+			return out[i].Location < out[j].Location
+		}
+		return out[i].Message < out[j].Message
+	})
 	return out
 }
 
-func collect(d doc.Doc, e *jsonschema.ValidationError, out *[]finding.Finding) {
+func unescape(tok string) string {
+	return strings.ReplaceAll(strings.ReplaceAll(tok, "~1", "/"), "~0", "~")
+}
+
+// schemaAt follows the keyword location (without its final /required) through
+// properties and items to the subschema that declared the required list.
+func schemaAt(s *jsonschema.Schema, kwLoc string) *jsonschema.Schema {
+	toks := strings.Split(strings.TrimPrefix(strings.TrimSuffix(kwLoc, "/required"), "/"), "/")
+	for i := 0; i < len(toks) && s != nil; i++ {
+		switch toks[i] {
+		case "":
+		case "properties":
+			i++
+			if i >= len(toks) {
+				return nil
+			}
+			s = s.Properties[unescape(toks[i])]
+		case "items":
+			switch it := s.Items.(type) {
+			case *jsonschema.Schema:
+				s = it
+			case []*jsonschema.Schema:
+				i++
+				n, err := strconv.Atoi(toks[min(i, len(toks)-1)])
+				if err != nil || n >= len(it) {
+					return nil
+				}
+				s = it[n]
+			default:
+				return nil
+			}
+		default:
+			return nil
+		}
+	}
+	return s
+}
+
+// instanceAt follows a JSON pointer into decoded JSON.
+func instanceAt(v any, ptr string) any {
+	for _, tok := range strings.Split(strings.TrimPrefix(ptr, "/"), "/") {
+		if tok == "" && ptr == "" {
+			break
+		}
+		tok = unescape(tok)
+		switch x := v.(type) {
+		case map[string]any:
+			v = x[tok]
+		case []any:
+			n, err := strconv.Atoi(tok)
+			if err != nil || n < 0 || n >= len(x) {
+				return nil
+			}
+			v = x[n]
+		default:
+			return nil
+		}
+	}
+	return v
+}
+
+func collect(d doc.Doc, root *jsonschema.Schema, inst any, e *jsonschema.ValidationError, out *[]finding.Finding) {
 	if len(e.Causes) > 0 {
 		for _, c := range e.Causes {
-			collect(d, c, out)
+			collect(d, root, inst, c, out)
 		}
 		return
 	}
 	if strings.HasSuffix(e.KeywordLocation, "/required") {
-		for _, m := range quotedRe.FindAllStringSubmatch(e.Message, -1) {
-			prop := m[1]
-			*out = append(*out, fail(d, "schema.invalid", d.Path+"#"+e.InstanceLocation+"/"+prop,
-				fmt.Sprintf("required field %s is missing", prop)))
+		// The schema's required list is the source of truth for which names are missing.
+		sub := schemaAt(root, e.KeywordLocation)
+		obj, isMap := instanceAt(inst, e.InstanceLocation).(map[string]any)
+		if sub != nil && isMap {
+			for _, prop := range sub.Required {
+				if _, ok := obj[prop]; !ok {
+					*out = append(*out, fail(d, "schema.invalid", d.Path+"#"+e.InstanceLocation+"/"+strings.NewReplacer("~", "~0", "/", "~1").Replace(prop),
+						fmt.Sprintf("required field %s is missing", prop)))
+				}
+			}
+			return
 		}
-		return
 	}
 	loc := e.InstanceLocation
 	field := "front matter"

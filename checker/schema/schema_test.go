@@ -2,6 +2,7 @@ package schema
 
 import (
 	"os"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -62,21 +63,6 @@ func TestUnsafeSchemaNameIsUnknown(t *testing.T) {
 	}
 }
 
-func TestBadValuesGiveOneFindingEach(t *testing.T) {
-	d := load(t, "testdata/decision_ok.md")
-	d.Fields["id"] = "X-1"
-	d.Fields["status"] = "bogus"
-	f := Validate(d)
-	if len(f) != 2 {
-		t.Fatal(f)
-	}
-	for _, x := range f {
-		if x.RuleID != "schema.invalid" || (x.Location != "testdata/decision_ok.md#/id" && x.Location != "testdata/decision_ok.md#/status") {
-			t.Fatal(f)
-		}
-	}
-}
-
 func TestRealDecisionsValidate(t *testing.T) {
 	docs, bad := doc.LoadDirs("../..", []string{"docs/decisions"})
 	if len(bad) != 0 || len(docs) != 6 {
@@ -85,6 +71,50 @@ func TestRealDecisionsValidate(t *testing.T) {
 	for _, d := range docs {
 		if f := Validate(d); len(f) != 0 {
 			t.Fatal(d.Path, f)
+		}
+	}
+}
+
+func TestBadValuesGiveOneFindingEach(t *testing.T) {
+	d := load(t, "testdata/decision_ok.md")
+	d.Fields["id"] = "X-1"
+	d.Fields["status"] = "bogus"
+	f := Validate(d)
+	if len(f) != 2 || f[0].Location != "testdata/decision_ok.md#/id" || f[1].Location != "testdata/decision_ok.md#/status" {
+		t.Fatal(f)
+	}
+	for _, x := range f {
+		if x.RuleID != "schema.invalid" {
+			t.Fatal(f)
+		}
+	}
+}
+
+func TestSeveralMissingPropertiesGiveOneFindingEach(t *testing.T) {
+	p := "testdata/decision_multi_missing.md"
+	f := Validate(load(t, p))
+	want := []string{p + "#/assumptions", p + "#/reversibility", p + "#/tier"}
+	if len(f) != len(want) {
+		t.Fatal(f)
+	}
+	for i, x := range f {
+		if x.RuleID != "schema.invalid" || x.Location != want[i] {
+			t.Fatal(f)
+		}
+	}
+}
+
+func TestFindingOrderIsStable(t *testing.T) {
+	d := load(t, "testdata/decision_multi_missing.md")
+	d.Fields["id"] = "X-1"
+	d.Fields["status"] = "bogus"
+	first := Validate(d)
+	if len(first) != 5 {
+		t.Fatal(first)
+	}
+	for i := 0; i < 50; i++ {
+		if got := Validate(d); !reflect.DeepEqual(got, first) {
+			t.Fatalf("run %d differs:\n%v\n%v", i, got, first)
 		}
 	}
 }
