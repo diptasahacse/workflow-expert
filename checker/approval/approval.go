@@ -26,11 +26,20 @@ func LoadRoles(path string) (Roles, error) {
 		}
 		return nil, err
 	}
+	r, err := ParseRoles(data)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return r, nil
+}
+
+// ParseRoles parses the bytes of a roles file. Empty data yields empty Roles.
+func ParseRoles(data []byte) (Roles, error) {
 	var f struct {
 		Roles map[string][]string `yaml:"roles"`
 	}
 	if err := yaml.Unmarshal(data, &f); err != nil {
-		return nil, fmt.Errorf("%s: %w", path, err)
+		return nil, err
 	}
 	r := Roles(f.Roles)
 	if r == nil {

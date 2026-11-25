@@ -121,13 +121,15 @@ type want struct{ rule, loc string }
 // unsigned.
 func runFixture(dir string) (finding.Report, error) {
 	old := NewGit
-	NewGit = func() approval.GitRunner { return fakeGit{} }
+	fk := newFake()
+	fk.mirror = dir // base revision = the fixture tree itself
+	NewGit = func() approval.GitRunner { return fk }
 	defer func() { NewGit = old }()
 	mode := "ci"
 	if b, err := os.ReadFile(filepath.Join(dir, "mode.txt")); err == nil {
 		mode = strings.TrimSpace(string(b))
 	}
-	var changed []string
+	changed := []string{} // non-nil: an empty list means "no changes", not "unknown"
 	if b, err := os.ReadFile(filepath.Join(dir, "changed.txt")); err == nil {
 		for _, l := range strings.Split(string(b), "\n") {
 			if l = strings.TrimSpace(l); l != "" {

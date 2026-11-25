@@ -8,7 +8,9 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"regexp"
 	"sort"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 
@@ -24,6 +26,12 @@ import (
 
 // configPath is where the project config lives, relative to the project root.
 const configPath = "workflow/config.yaml"
+
+// Trust anchors, relative to the project root.
+const (
+	rolesPath    = "workflow/roles.yaml"
+	patternsPath = "workflow/protected-paths.yaml"
+)
 
 // Rule is one declarative rule file. Emits lists the finding rule IDs the
 // rule's check may produce; findings outside it are dropped.
@@ -46,9 +54,15 @@ type Config struct {
 
 // Context is what a check sees.
 type Context struct {
-	Root    string
-	Docs    []doc.Doc
+	Root string
+	Docs []doc.Doc
+	// AllDocs is Docs without the config ignore filter; core checks read it so
+	// ignored paths cannot hide approved documents.
+	AllDocs []doc.Doc
 	Graph   *graph.Graph
+	// Changed is the repo-relative, slash-separated list of changed files. In
+	// precommit and ci, nil means UNKNOWN (reported as protect.unknown-changes);
+	// an empty non-nil slice means no changes.
 	Changed []string
 	Mode    string
 
@@ -148,16 +162,97 @@ var notVerified = []string{
 	"code-level behavior (not covered in this phase)",
 }
 
+// Options tunes a run. Base is the git revision that trust anchors
+// (workflow/roles.yaml, workflow/protected-paths.yaml) are read from in
+// precommit and ci modes; empty means HEAD (precommit) or origin/main (ci).
+type Options struct{ Base string }
+
 // Run checks the project at root with the embedded rules.
 func Run(root, mode string, changed []string) (finding.Report, error) {
+	return RunWithOptions(root, mode, changed, Options{})
+}
+
+// RunWithOptions is Run with explicit options.
+func RunWithOptions(root, mode string, changed []string, opts Options) (finding.Report, error) {
 	rules, err := LoadRules()
 	if err != nil {
 		return finding.Report{}, err
 	}
-	return runWith(root, mode, changed, rules)
+	return runWithOpts(root, mode, changed, rules, opts)
 }
 
 func runWith(root, mode string, changed []string, rules []Rule) (finding.Report, error) {
+	return runWithOpts(root, mode, changed, rules, Options{})
+}
+
+var baseRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._/~^@-]*$`)
+
+// readAtBase returns the file's bytes at the base revision; ok is false when
+// the file does not exist there.
+func readAtBase(g approval.GitRunner, root, base, rel string) (data []byte, ok bool, err error) {
+	out, err := g.Run(root, "ls-tree", "-r", "--name-only", base, "--", rel)
+	if err != nil {
+		return nil, false, fmt.Errorf("reading %s at %s: %w", rel, base, err)
+	}
+	if strings.TrimSpace(out) == "" {
+		return nil, false, nil
+	}
+	s, err := g.Run(root, "show", base+":"+rel)
+	if err != nil {
+		return nil, false, fmt.Errorf("reading %s at %s: %w", rel, base, err)
+	}
+	return []byte(s), true, nil
+}
+
+// loadAnchors loads roles and protected patterns. In precommit and ci they come
+// from the base revision, never from the change under review.
+func loadAnchors(g approval.GitRunner, root, mode string, opts Options) (approval.Roles, []string, error) {
+	if mode == "local" {
+		roles, err := approval.LoadRoles(filepath.Join(root, "workflow", "roles.yaml"))
+		if err != nil {
+			return nil, nil, err
+		}
+		patterns, err := protect.LoadPatterns(root)
+		return roles, patterns, err
+	}
+	base := opts.Base
+	if base == "" {
+		base = "HEAD"
+		if mode == "ci" {
+			base = "origin/main"
+		}
+	}
+	// validated before any git call
+	if !baseRe.MatchString(base) {
+		return nil, nil, fmt.Errorf("invalid base revision %q", base)
+	}
+	roles := approval.Roles{}
+	data, ok, err := readAtBase(g, root, base, rolesPath)
+	if err != nil {
+		return nil, nil, err
+	}
+	if ok {
+		if roles, err = approval.ParseRoles(data); err != nil {
+			return nil, nil, fmt.Errorf("%s at %s: %w", rolesPath, base, err)
+		}
+	}
+	patterns := append([]string(nil), protect.DefaultPatterns...)
+	data, ok, err = readAtBase(g, root, base, patternsPath)
+	if err != nil {
+		return nil, nil, err
+	}
+	if ok {
+		if patterns, err = protect.ParsePatterns(data); err != nil {
+			return nil, nil, fmt.Errorf("%s at %s: %w", patternsPath, base, err)
+		}
+	}
+	return roles, patterns, nil
+}
+
+func runWithOpts(root, mode string, changed []string, rules []Rule, opts Options) (finding.Report, error) {
+	if mode != "local" && mode != "precommit" && mode != "ci" {
+		return finding.Report{}, fmt.Errorf("unknown mode %q (want local, precommit or ci)", mode)
+	}
 	cfg, err := loadConfig(root)
 	if err != nil {
 		return finding.Report{}, err
@@ -178,16 +273,14 @@ func runWith(root, mode string, changed []string, rules []Rule) (finding.Report,
 	}
 	docs, out := doc.LoadDirsFilter(root, []string{"docs", "roles"}, skip)
 	g, gf := graph.Build(docs)
-	roles, err := approval.LoadRoles(filepath.Join(root, "workflow", "roles.yaml"))
+	allDocs, _ := doc.LoadDirsFilter(root, []string{"docs", "roles"}, nil) // parse errors already reported via the filtered load
+	git := NewGit()
+	roles, patterns, err := loadAnchors(git, root, mode, opts)
 	if err != nil {
 		return finding.Report{}, err
 	}
-	patterns, err := protect.LoadPatterns(root)
-	if err != nil {
-		return finding.Report{}, err
-	}
-	ctx := &Context{Root: root, Docs: docs, Graph: g, Changed: changed, Mode: mode, graphFindings: gf,
-		Git: NewGit(), Roles: roles, Patterns: patterns}
+	ctx := &Context{Root: root, Docs: docs, AllDocs: allDocs, Graph: g, Changed: changed, Mode: mode, graphFindings: gf,
+		Git: git, Roles: roles, Patterns: patterns}
 
 	known := map[string]Rule{}
 	for _, r := range rules {
@@ -267,7 +360,7 @@ func stamp(f finding.Finding, r Rule, sevOverride map[string]string) finding.Fin
 	} else if r.Severity != "" {
 		f.Severity = finding.Severity(r.Severity)
 	}
-	if r.NextAction != "" {
+	if r.NextAction != "" && f.NextAction == "" {
 		f.NextAction = finding.NextAction(r.NextAction)
 	}
 	if f.Enforces == "" {

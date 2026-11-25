@@ -150,3 +150,16 @@ func TestExecGitIntegration(t *testing.T) {
 		t.Errorf("missing commit: got %s", got)
 	}
 }
+
+func TestParseRoles(t *testing.T) {
+	r, err := ParseRoles([]byte("roles:\n  a: [\"SHA256:x\"]\n"))
+	if err != nil || r["a"][0] != "SHA256:x" {
+		t.Fatalf("valid: %v %v", r, err)
+	}
+	if r, err = ParseRoles(nil); err != nil || r == nil || len(r) != 0 {
+		t.Fatalf("empty: %v %v", r, err)
+	}
+	if _, err = ParseRoles([]byte("roles: [unclosed")); err == nil {
+		t.Fatal("malformed: want error")
+	}
+}

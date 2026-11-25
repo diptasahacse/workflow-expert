@@ -4,4 +4,4 @@ severity: error
 core: true
 enforces: Protected paths change only together with a verified approver-signed approval record
 next_action: decision_needed
-emits: [protect.changed]
+emits: [protect.changed, protect.unknown-changes]

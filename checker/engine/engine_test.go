@@ -42,7 +42,7 @@ func loadAllRules(t *testing.T) []Rule {
 
 func mustRun(t *testing.T, root string) finding.Report {
 	t.Helper()
-	r, err := Run(root, "ci", nil)
+	r, err := Run(root, "ci", []string{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -211,7 +211,7 @@ func TestDeterministic(t *testing.T) {
 }
 
 func TestEmptyDirectory(t *testing.T) {
-	r, err := Run(t.TempDir(), "ci", nil)
+	r, err := Run(t.TempDir(), "ci", []string{})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -45,6 +45,30 @@ func Matches(changed, pattern string) bool {
 	return pathglob.Match(pattern, p)
 }
 
+// ParsePatterns parses the bytes of a protected-paths file. The effective list
+// is DefaultPatterns plus the file's patterns: a file can only add protection.
+// Empty data is valid; malformed content or the wrong shape is an error.
+func ParsePatterns(data []byte) ([]string, error) {
+	var f struct {
+		Patterns []string `yaml:"patterns"`
+	}
+	if err := yaml.Unmarshal(data, &f); err != nil {
+		return nil, fmt.Errorf("%s: %w", patternsPath, err)
+	}
+	out := append([]string(nil), DefaultPatterns...)
+	seen := map[string]bool{}
+	for _, d := range out {
+		seen[strings.ToLower(d)] = true
+	}
+	for _, p := range f.Patterns {
+		if !seen[strings.ToLower(p)] {
+			seen[strings.ToLower(p)] = true
+			out = append(out, p)
+		}
+	}
+	return out, nil
+}
+
 // LoadPatterns reads <root>/workflow/protected-paths.yaml. A missing file
 // yields DefaultPatterns; malformed content is an error.
 func LoadPatterns(root string) ([]string, error) {
@@ -55,14 +79,5 @@ func LoadPatterns(root string) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	var f struct {
-		Patterns []string `yaml:"patterns"`
-	}
-	if err := yaml.Unmarshal(data, &f); err != nil {
-		return nil, fmt.Errorf("%s: %w", patternsPath, err)
-	}
-	if len(f.Patterns) == 0 {
-		return nil, fmt.Errorf("%s: no patterns listed", patternsPath)
-	}
-	return f.Patterns, nil
+	return ParsePatterns(data)
 }

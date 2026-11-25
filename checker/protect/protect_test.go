@@ -46,10 +46,10 @@ func TestLoadPatterns(t *testing.T) {
 	}
 	write("patterns: [a/**, b.md]\n")
 	got, err = LoadPatterns(root)
-	if err != nil || !reflect.DeepEqual(got, []string{"a/**", "b.md"}) {
+	if err != nil || !reflect.DeepEqual(got, append(append([]string(nil), DefaultPatterns...), "a/**", "b.md")) {
 		t.Fatalf("custom: %v %v", got, err)
 	}
-	for _, bad := range []string{"patterns: [unclosed\n", "patterns: notalist\n", "- a\n- b\n", "patterns: []\n", ""} {
+	for _, bad := range []string{"patterns: [unclosed\n", "patterns: notalist\n", "- a\n- b\n"} {
 		write(bad)
 		if _, err := LoadPatterns(root); err == nil {
 			t.Errorf("%q: want error", bad)
@@ -62,4 +62,42 @@ func TestKitProtectedPathsFileMatchesDefaults(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(got, DefaultPatterns) {
 		t.Fatalf("kit file differs from defaults: %v %v", got, err)
 	}
+}
+
+func TestParsePatternsUnionsWithDefaults(t *testing.T) {
+	got, err := ParsePatterns([]byte("patterns: [only/**, RULES/**]\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != len(DefaultPatterns)+1 || got[len(got)-1] != "only/**" {
+		t.Fatalf("want defaults plus only/**: %v", got)
+	}
+	for _, d := range DefaultPatterns {
+		found := false
+		for _, g := range got {
+			found = found || g == d
+		}
+		if !found {
+			t.Errorf("default %q dropped", d)
+		}
+	}
+	// a file that lists nothing (or something else) cannot remove protection
+	for _, s := range []string{"", "patterns: []\n", "patterns: [x]\n"} {
+		got, err = ParsePatterns([]byte(s))
+		if err != nil || !Matches("workflow/roles.yaml", firstMatching(got, "workflow/roles.yaml")) {
+			t.Errorf("%q: %v %v", s, got, err)
+		}
+	}
+	if _, err = ParsePatterns([]byte("patterns: nope\n")); err == nil {
+		t.Fatal("wrong shape: want error")
+	}
+}
+
+func firstMatching(pats []string, p string) string {
+	for _, x := range pats {
+		if Matches(p, x) {
+			return x
+		}
+	}
+	return "\x00never"
 }
