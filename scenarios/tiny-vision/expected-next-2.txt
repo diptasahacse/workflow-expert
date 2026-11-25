@@ -1,0 +1,1 @@
+kind=run_roles doc=V-tiny roles=vision-reviewer-architecture,impact-analyst reason=vision draft has no open items; run its reviewers
