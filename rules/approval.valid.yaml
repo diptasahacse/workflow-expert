@@ -1,0 +1,7 @@
+id: approval.valid
+check: approval-valid
+severity: error
+core: true
+enforces: Approved documents need an approval record whose commit carries a verified signature by a key of the right role
+next_action: decision_needed
+emits: [approval.invalid]

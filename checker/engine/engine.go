@@ -13,10 +13,12 @@ import (
 	"gopkg.in/yaml.v3"
 
 	kit "workflowkit"
+	"workflowkit/checker/approval"
 	"workflowkit/checker/doc"
 	"workflowkit/checker/finding"
 	"workflowkit/checker/graph"
 	"workflowkit/checker/pathglob"
+	"workflowkit/checker/protect"
 	"workflowkit/checker/schema"
 )
 
@@ -50,6 +52,10 @@ type Context struct {
 	Changed []string
 	Mode    string
 
+	Git      approval.GitRunner
+	Roles    approval.Roles
+	Patterns []string
+
 	graphFindings []finding.Finding
 }
 
@@ -63,6 +69,8 @@ var Builtins = map[string]CheckFunc{
 	"refs-resolve":          graphCheck("graph.dangling-ref"),
 	"no-cycles":             graphCheck("graph.cycle"),
 	"superseded-dependency": graphCheck("graph.superseded-dependency"),
+	"approval-valid":        checkApprovalValid,
+	"protected-paths":       checkProtectedPaths,
 }
 
 func checkSchemaValid(c *Context) []finding.Finding {
@@ -170,7 +178,16 @@ func runWith(root, mode string, changed []string, rules []Rule) (finding.Report,
 	}
 	docs, out := doc.LoadDirsFilter(root, []string{"docs", "roles"}, skip)
 	g, gf := graph.Build(docs)
-	ctx := &Context{Root: root, Docs: docs, Graph: g, Changed: changed, Mode: mode, graphFindings: gf}
+	roles, err := approval.LoadRoles(filepath.Join(root, "workflow", "roles.yaml"))
+	if err != nil {
+		return finding.Report{}, err
+	}
+	patterns, err := protect.LoadPatterns(root)
+	if err != nil {
+		return finding.Report{}, err
+	}
+	ctx := &Context{Root: root, Docs: docs, Graph: g, Changed: changed, Mode: mode, graphFindings: gf,
+		Git: NewGit(), Roles: roles, Patterns: patterns}
 
 	known := map[string]Rule{}
 	for _, r := range rules {

@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"workflowkit/checker/approval"
 	"workflowkit/checker/finding"
 )
 
@@ -113,6 +114,30 @@ func TestInvalidConfigSeverityIgnored(t *testing.T) {
 
 type want struct{ rule, loc string }
 
+// runFixture runs the embedded ruleset on a fixture tree. Mode defaults to ci
+// and comes from an optional mode.txt; the changed set is the optional
+// changed.txt (one path per line). Git is faked deterministically: commit
+// aaaa... (goodCommit) is signed by SHA256:leadkey, every other commit is
+// unsigned.
+func runFixture(dir string) (finding.Report, error) {
+	old := NewGit
+	NewGit = func() approval.GitRunner { return fakeGit{} }
+	defer func() { NewGit = old }()
+	mode := "ci"
+	if b, err := os.ReadFile(filepath.Join(dir, "mode.txt")); err == nil {
+		mode = strings.TrimSpace(string(b))
+	}
+	var changed []string
+	if b, err := os.ReadFile(filepath.Join(dir, "changed.txt")); err == nil {
+		for _, l := range strings.Split(string(b), "\n") {
+			if l = strings.TrimSpace(l); l != "" {
+				changed = append(changed, l)
+			}
+		}
+	}
+	return Run(dir, mode, changed)
+}
+
 func TestRuleFixturesBehave(t *testing.T) {
 	expected := map[string][]want{
 		"schema.valid":                {{"schema.invalid", "docs/D-001.md#/tier"}},
@@ -120,6 +145,8 @@ func TestRuleFixturesBehave(t *testing.T) {
 		"graph.refs-resolve":          {{"graph.dangling-ref", "docs/D-002.md"}},
 		"graph.no-cycles":             {{"graph.cycle", "docs/D-001.md"}},
 		"graph.superseded-dependency": {{"graph.superseded-dependency", "docs/D-002.md"}},
+		"approval.valid":              {{"approval.invalid", "docs/D-001.md"}},
+		"protect.paths":               {{"protect.changed", "workflow/roles.yaml"}},
 	}
 	for _, rule := range loadAllRules(t) {
 		exp, ok := expected[rule.ID]
@@ -127,14 +154,14 @@ func TestRuleFixturesBehave(t *testing.T) {
 			t.Fatalf("no expectations for %s", rule.ID)
 		}
 		base := filepath.Join("..", "testdata", "rules", rule.ID)
-		r, err := Run(filepath.Join(base, "pass"), "ci", nil)
+		r, err := runFixture(filepath.Join(base, "pass"))
 		if err != nil {
 			t.Fatal(err)
 		}
 		if len(r.Findings) != 0 {
 			t.Errorf("%s/pass: want no findings, got %v", rule.ID, r.Findings)
 		}
-		r, err = Run(filepath.Join(base, "fail"), "ci", nil)
+		r, err = runFixture(filepath.Join(base, "fail"))
 		if err != nil {
 			t.Fatal(err)
 		}

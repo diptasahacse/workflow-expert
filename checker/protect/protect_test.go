@@ -49,7 +49,7 @@ func TestLoadPatterns(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(got, []string{"a/**", "b.md"}) {
 		t.Fatalf("custom: %v %v", got, err)
 	}
-	for _, bad := range []string{"patterns: [unclosed\n", "patterns: notalist\n", "- a\n- b\n"} {
+	for _, bad := range []string{"patterns: [unclosed\n", "patterns: notalist\n", "- a\n- b\n", "patterns: []\n", ""} {
 		write(bad)
 		if _, err := LoadPatterns(root); err == nil {
 			t.Errorf("%q: want error", bad)

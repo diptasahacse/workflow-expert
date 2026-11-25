@@ -1,0 +1,7 @@
+id: protect.paths
+check: protected-paths
+severity: error
+core: true
+enforces: Protected paths change only together with a verified approver-signed approval record
+next_action: decision_needed
+emits: [protect.changed]

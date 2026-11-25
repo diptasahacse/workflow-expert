@@ -34,8 +34,8 @@ func loadAllRules(t *testing.T) []Rule {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(rules) != 5 {
-		t.Fatalf("want 5 rules, got %d", len(rules))
+	if len(rules) != 7 {
+		t.Fatalf("want 7 rules, got %d", len(rules))
 	}
 	return rules
 }
@@ -62,8 +62,8 @@ func TestLoadRulesSortedAndComplete(t *testing.T) {
 			t.Errorf("%s: no builtin %q", r.ID, r.Check)
 		}
 	}
-	if len(Builtins) != 5 {
-		t.Errorf("want exactly 5 builtins, got %d", len(Builtins))
+	if len(Builtins) != 7 {
+		t.Errorf("want exactly 7 builtins, got %d", len(Builtins))
 	}
 }
 

@@ -61,5 +61,8 @@ func LoadPatterns(root string) ([]string, error) {
 	if err := yaml.Unmarshal(data, &f); err != nil {
 		return nil, fmt.Errorf("%s: %w", patternsPath, err)
 	}
+	if len(f.Patterns) == 0 {
+		return nil, fmt.Errorf("%s: no patterns listed", patternsPath)
+	}
 	return f.Patterns, nil
 }
