@@ -17,3 +17,8 @@ var Schemas embed.FS
 //
 //go:embed rules/*.yaml
 var Rules embed.FS
+
+// RolesTable is the stage and size to roles table, stages/roles-table.yaml.
+//
+//go:embed stages/roles-table.yaml
+var RolesTable []byte

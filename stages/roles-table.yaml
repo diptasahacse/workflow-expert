@@ -1,0 +1,14 @@
+vision:
+  full:
+    author: [interviewer]
+    reviewers: [vision-reviewer-architecture, impact-analyst]
+  light:
+    author: [interviewer]
+    reviewers: []
+plan:
+  full:
+    author: [plan-author]
+    reviewers: [plan-adversary]
+  light:
+    author: [plan-author]
+    reviewers: [plan-adversary]
