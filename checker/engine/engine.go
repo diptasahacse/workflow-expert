@@ -187,6 +187,21 @@ func runWith(root, mode string, changed []string, rules []Rule) (finding.Report,
 
 var baseRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._/~^@-]*$`)
 
+// ValidBase reports whether base is an acceptable git revision argument.
+func ValidBase(base string) bool { return baseRe.MatchString(base) }
+
+// ignoreFunc returns the config ignore filter for the document loaders.
+func ignoreFunc(cfg Config) func(rel string) bool {
+	return func(rel string) bool {
+		for _, g := range cfg.Ignore {
+			if pathglob.Match(g, rel) {
+				return true
+			}
+		}
+		return false
+	}
+}
+
 // readAtBase returns the file's bytes at the base revision; ok is false when
 // the file does not exist there.
 func readAtBase(g approval.GitRunner, root, base, rel string) (data []byte, ok bool, err error) {
@@ -223,7 +238,7 @@ func loadAnchors(g approval.GitRunner, root, mode string, opts Options) (approva
 		}
 	}
 	// validated before any git call
-	if !baseRe.MatchString(base) {
+	if !ValidBase(base) {
 		return nil, nil, fmt.Errorf("invalid base revision %q", base)
 	}
 	roles := approval.Roles{}
@@ -263,15 +278,7 @@ func runWithOpts(root, mode string, changed []string, rules []Rule, opts Options
 		}
 	}
 
-	skip := func(rel string) bool {
-		for _, g := range cfg.Ignore {
-			if pathglob.Match(g, rel) {
-				return true
-			}
-		}
-		return false
-	}
-	docs, out := doc.LoadDirsFilter(root, []string{"docs", "roles"}, skip)
+	docs, out := doc.LoadDirsFilter(root, []string{"docs", "roles"}, ignoreFunc(cfg))
 	g, gf := graph.Build(docs)
 	allDocs, _ := doc.LoadDirsFilter(root, []string{"docs", "roles"}, nil) // parse errors already reported via the filtered load
 	git := NewGit()

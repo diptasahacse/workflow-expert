@@ -2,11 +2,13 @@ package engine
 
 import (
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"workflowkit/checker/approval"
 	"workflowkit/checker/doc"
 	"workflowkit/checker/finding"
+	"workflowkit/checker/graph"
 	"workflowkit/checker/protect"
 )
 
@@ -21,10 +23,51 @@ func isRecord(d doc.Doc) bool { return strings.HasPrefix(d.String("schema"), "ap
 const incompleteRecord approval.Result = "incomplete_record"
 
 func verifyRecord(c *Context, d doc.Doc) approval.Result {
+	return verifyRecordWith(c.Git, c.Root, c.Roles, d)
+}
+
+// verifyRecordWith is the single record-verification helper shared by the
+// approval-valid check and ApprovedIDs.
+func verifyRecordWith(g approval.GitRunner, root string, roles approval.Roles, d doc.Doc) approval.Result {
 	if d.String("commit") == "" || d.String("role") == "" || d.String("target") == "" {
 		return incompleteRecord
 	}
-	return approval.Verify(c.Git, c.Root, d.String("commit"), d.String("role"), c.Roles)
+	return approval.Verify(g, root, d.String("commit"), d.String("role"), roles)
+}
+
+// ApprovedIDs returns the ids of documents that are the target of at least one
+// approval record that verifies OK. Roles come from the working tree
+// (workflow/roles.yaml; a missing file means no roles). Records are read from
+// every document, ignoring the config ignore filter, as approval-valid does.
+func ApprovedIDs(root string) (map[string]bool, error) {
+	roles, err := approval.LoadRoles(filepath.Join(root, filepath.FromSlash(rolesPath)))
+	if err != nil {
+		return nil, err
+	}
+	all, _ := doc.LoadDirsFilter(root, []string{"docs", "roles"}, nil)
+	g := NewGit()
+	ids := map[string]bool{}
+	for _, d := range all {
+		if !isRecord(d) {
+			continue
+		}
+		if t := d.String("target"); t != "" && verifyRecordWith(g, root, roles, d) == approval.OK {
+			ids[t] = true
+		}
+	}
+	return ids, nil
+}
+
+// LoadGraph loads the project documents honoring the config ignore list and
+// builds the graph; graph findings are not returned.
+func LoadGraph(root string) (*graph.Graph, error) {
+	cfg, err := loadConfig(root)
+	if err != nil {
+		return nil, err
+	}
+	docs, _ := doc.LoadDirsFilter(root, []string{"docs", "roles"}, ignoreFunc(cfg))
+	g, _ := graph.Build(docs)
+	return g, nil
 }
 
 // checkApprovalValid requires every approved document to be the target of an
