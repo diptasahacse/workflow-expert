@@ -52,12 +52,24 @@ type fakeGit struct {
 	calls   [][]string
 	diffOut string
 	diffErr error
+	top     string // answer to rev-parse --show-toplevel; empty means the root itself
+	topErr  error
 }
 
-func (f *fakeGit) Run(_ string, args ...string) (string, error) {
+func (f *fakeGit) Run(dir string, args ...string) (string, error) {
 	f.calls = append(f.calls, append([]string(nil), args...))
-	if args[0] == "diff" {
+	switch args[0] {
+	case "diff":
 		return f.diffOut, f.diffErr
+	case "rev-parse":
+		if f.topErr != nil {
+			return "", f.topErr
+		}
+		if f.top != "" {
+			return f.top + "\n", nil
+		}
+		abs, _ := filepath.Abs(dir)
+		return filepath.ToSlash(abs) + "\n", nil
 	}
 	return "", nil
 }
@@ -188,7 +200,7 @@ func TestPrecommitArgv(t *testing.T) {
 	if code != ExitPass {
 		t.Fatalf("%d %s %s", code, out, errs)
 	}
-	want := [][]string{{"diff", "--cached", "--name-only", "-z"}}
+	want := [][]string{{"diff", "--cached", "--name-only", "-z", "--no-renames"}}
 	if !reflect.DeepEqual(f.diffCalls(), want) {
 		t.Fatalf("diff calls = %v", f.diffCalls())
 	}
@@ -207,7 +219,7 @@ func TestCIArgv(t *testing.T) {
 		if code, out, errs := run(args...); code != ExitPass {
 			t.Fatalf("%v: %d %s %s", args, code, out, errs)
 		}
-		want := [][]string{{"diff", "--name-only", "-z", tc.rev}}
+		want := [][]string{{"diff", "--name-only", "-z", "--no-renames", tc.rev}}
 		if !reflect.DeepEqual(f.diffCalls(), want) {
 			t.Fatalf("%v: diff calls = %v", args, f.diffCalls())
 		}
@@ -257,5 +269,70 @@ func TestParseNameList(t *testing.T) {
 	empty := parseNameList("")
 	if empty == nil || len(empty) != 0 {
 		t.Fatalf("empty must be non-nil and empty: %#v", empty)
+	}
+}
+
+func (f *fakeGit) count(sub string) int {
+	n := 0
+	for _, c := range f.calls {
+		if c[0] == sub {
+			n++
+		}
+	}
+	return n
+}
+
+func TestRenameReportsBothPaths(t *testing.T) {
+	useGit(t, &fakeGit{diffOut: "workflow/roles.yaml\x00docs/moved.md\x00"})
+	code, out, _ := run("check", "--root", "testdata/good", "--mode", "precommit", "--json")
+	if code != ExitFail || !strings.Contains(out, "workflow/roles.yaml") {
+		t.Fatalf("%d %s", code, out)
+	}
+	got, err := changedFiles("testdata/good", "precommit", "")
+	if err != nil || !reflect.DeepEqual(got, []string{"workflow/roles.yaml", "docs/moved.md"}) {
+		t.Fatalf("%v %v", got, err)
+	}
+}
+
+func TestSubdirectoryRootIsCheckerError(t *testing.T) {
+	for _, mode := range []string{"precommit", "ci"} {
+		f := useGit(t, &fakeGit{top: t.TempDir()})
+		code, out, errs := run("check", "--root", "testdata/good", "--mode", mode)
+		if code != ExitError || out != "" || !strings.Contains(errs, "top level") || f.count("diff") != 0 {
+			t.Errorf("%s: %d %q %q calls=%v", mode, code, out, errs, f.calls)
+		}
+	}
+}
+
+func TestRevParseFailureIsCheckerError(t *testing.T) {
+	f := useGit(t, &fakeGit{topErr: errors.New("not a repo")})
+	code, out, errs := run("check", "--root", "testdata/good", "--mode", "ci")
+	if code != ExitError || out != "" || errs == "" || f.count("diff") != 0 {
+		t.Fatalf("%d %q %q", code, out, errs)
+	}
+}
+
+func TestTopLevelSlashAndCaseVariantsAreSameRoot(t *testing.T) {
+	root := t.TempDir()
+	abs, _ := filepath.Abs(root)
+	variants := map[string]string{"forward slashes": filepath.ToSlash(abs)}
+	// Upper-cased only where the file system is case-insensitive.
+	if up := strings.ToUpper(abs); up != abs {
+		if _, err := os.Stat(up); err == nil {
+			variants["upper case"] = filepath.ToSlash(up)
+		}
+	}
+	for name, top := range variants {
+		useGit(t, &fakeGit{top: top})
+		if code, out, errs := run("check", "--root", root, "--mode", "precommit"); code != ExitPass {
+			t.Errorf("%s: %d %s %s", name, code, out, errs)
+		}
+	}
+}
+
+func TestLocalModeMakesNoGitCall(t *testing.T) {
+	f := useGit(t, &fakeGit{})
+	if code, _, _ := run("check", "--root", "testdata/good"); code != ExitPass || len(f.calls) != 0 {
+		t.Fatalf("calls=%v", f.calls)
 	}
 }

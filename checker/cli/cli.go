@@ -2,6 +2,7 @@
 package cli
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -9,6 +10,7 @@ import (
 	"strings"
 
 	kit "workflowkit"
+	"workflowkit/checker/approval"
 	"workflowkit/checker/engine"
 	"workflowkit/checker/state"
 )
@@ -92,13 +94,38 @@ func parseNameList(out string) []string {
 	return names
 }
 
+// requireTopLevel fails unless root is the repository top level. git prints
+// repo-root-relative paths, and the protected patterns are relative to the
+// project root, so a project in a subdirectory of a repository is not
+// supported in Phase 0. Directories are compared with os.SameFile, never as
+// strings.
+func requireTopLevel(g approval.GitRunner, root string) error {
+	out, err := g.Run(root, "rev-parse", "--show-toplevel")
+	if err != nil {
+		return fmt.Errorf("git rev-parse --show-toplevel: %w", err)
+	}
+	const msg = "precommit/ci require --root to be the repository top level"
+	top, err := os.Stat(strings.TrimRight(out, "\r\n"))
+	if err != nil {
+		return fmt.Errorf("%s: %w", msg, err)
+	}
+	rootInfo, err := os.Stat(root)
+	if err != nil {
+		return fmt.Errorf("%s: %w", msg, err)
+	}
+	if !os.SameFile(top, rootInfo) {
+		return errors.New(msg)
+	}
+	return nil
+}
+
 // changedFiles computes the changed-file list for a mode. Local mode returns
 // nil (the protected-paths check does not run there).
 func changedFiles(root, mode, base string) ([]string, error) {
 	var args []string
 	switch mode {
 	case "precommit":
-		args = []string{"diff", "--cached", "--name-only", "-z"}
+		args = []string{"diff", "--cached", "--name-only", "-z", "--no-renames"}
 	case "ci":
 		if base == "" {
 			base = "origin/main"
@@ -106,11 +133,15 @@ func changedFiles(root, mode, base string) ([]string, error) {
 		if !engine.ValidBase(base) {
 			return nil, fmt.Errorf("invalid base revision %q", base)
 		}
-		args = []string{"diff", "--name-only", "-z", base + "...HEAD"}
+		args = []string{"diff", "--name-only", "-z", "--no-renames", base + "...HEAD"}
 	default:
 		return nil, nil
 	}
-	out, err := engine.NewGit().Run(root, args...)
+	g := engine.NewGit()
+	if err := requireTopLevel(g, root); err != nil {
+		return nil, err
+	}
+	out, err := g.Run(root, args...)
 	if err != nil {
 		return nil, fmt.Errorf("git %s: %w", strings.Join(args, " "), err)
 	}
