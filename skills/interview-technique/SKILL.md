@@ -1,6 +1,6 @@
 ---
 name: interview-technique
-description: Use when interviewing the user about an idea or a decision, to ask well-formed option-based questions, handle "help me decide", batch by topic and pause or resume safely.
+description: Use when interviewing the user about an idea, a change or a decision - to ask well-formed option-based questions, handle "help me decide", batch by topic and pause or resume safely.
 ---
 
 # Interview technique
@@ -21,7 +21,7 @@ Mix the types within a topic; do not run one type for a whole interview.
 
 ## Question format
 
-Every question has: numbered options, a recommendation with its reason, examples drawn from the user's idea and the current state, a free-text option, and "help me decide".
+Every question has: numbered options, a recommendation with its reason, examples drawn from the user's idea, a free-text option, and "help me decide". If your tool has a structured question feature, you may use it, but keep all five parts.
 
 Worked example (topic: who uses it):
 
@@ -40,20 +40,27 @@ would need abuse protection.
 
 ## Help me decide
 
-When the user picks "help me decide": teach (explain the options in plain words with one example each), narrow (ask one or two questions that remove options), recommend (state a pick and why). Park only with a named later stage and a deadline. Nothing is ever chosen for the user; the answer is theirs.
+When the user picks "help me decide":
+
+1. **Teach.** Explain each option in plain words with one example.
+2. **Narrow.** Ask one or two questions that remove options.
+3. **Recommend.** State a pick and why.
+
+Park the question only with a named later stage and a deadline, and add it to open items. Nothing is ever chosen for the user; the answer is theirs.
 
 ## Batching and checks
 
-- Ask in small topic batches (a few questions on one topic), then run an understanding check: restate in your own words and ask if it is right.
-- Show progress against the coverage checklist after each batch.
-- Store every answer verbatim with a timestamp. Interpretation goes in a separate line, clearly marked.
+- Ask in small topic batches (two to four questions on one topic), then run an understanding check: restate in your own words and ask if it is right.
+- Show progress against the coverage checklist after each batch (for example "Users: done, Goals: done, Edge cases: 2 of 5").
+- Store every answer verbatim with date and time in the interview log. Your interpretation goes on a separate, marked line.
 - Every "not applicable" shows its reason and needs the user's confirmation.
+- Compare each answer with earlier answers and existing visions; raise contradictions at once.
 - End with "anything to add?".
 
 ## Pause and resume
 
-Progress is derived from the documents (interview log, checklist, open items) and from `wf status` and `wf next`, never from your memory. To resume, read those, show where things stand, and continue with the first unanswered item.
+Progress lives in the documents (interview log, checklist, open items, assumptions), never in your memory. To resume, read them, show where things stand, and continue with the first unanswered item.
 
 ## Language
 
-Ask in the user's preferred interaction language. Store the answers verbatim in the language the user gave them; do not translate the record. Schema fields stay in English.
+Ask in the user's preferred language. Store answers verbatim in the language the user gave them; do not translate the record. Front matter field names stay in English.
