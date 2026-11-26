@@ -670,7 +670,7 @@ docs/
   scenarios/        S- (interviewer)
   changes/          CR- (impact-analyst), UP- (any role that finds a gap)
   evidence/         E- (release-coordinator, implementer for task evidence)
-  superpowers/      design history of this kit
+  _design-history/  why the kit is built this way (not followed by agents)
 ```
 
 Reviewers write no documents; they report findings in the conversation (or in a findings note the user asks for). `doc-sync` maintains `docs/INDEX.md` and checks docs against code. Nobody writes into another role's output; raise an upstream issue instead.

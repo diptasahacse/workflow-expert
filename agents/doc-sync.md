@@ -25,7 +25,7 @@ Keep the documents honest: the index matches the files, every ID mentioned exist
 - Edit code.
 
 ## Checklist
-- [ ] Every file in `docs/` (except `_templates/` and `superpowers/`) is in the index, and every index row has a file.
+- [ ] Every file in `docs/` (except `_templates/`, `_project-types/` and `_design-history/`) is in the index, and every index row has a file.
 - [ ] Index status equals the file's front matter status.
 - [ ] Every ID in `traces`, `depends_on`, `supersedes`, `superseded_by` and code tags exists.
 - [ ] No approved document builds on a superseded or abandoned one.
