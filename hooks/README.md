@@ -8,12 +8,16 @@ A hook is a small script your AI tool runs automatically before or after an acti
 
 | Purpose | When it runs | What it does |
 |---|---|---|
-| Protect approved documents | Before a file edit | Block the edit if the file's front matter says `status: approved` (AGENT.md section 6) |
+| Protect approved documents | Before a file edit | Block the edit if the file's front matter says `status: approved` (AGENT.md section 6.2) |
 | Remind to ask before deciding | When the user sends a message, or at session start | Add a reminder: "Never decide silently; ask with options, a recommendation, free text and help me decide" |
 | Keep the index current | Before a commit | Remind the agent (or check) that every new or changed document is in `docs/INDEX.md` |
 | Block secrets | Before a commit | Run a secrets scanner of your choice on the staged changes and block on findings |
 
 The last two can also be plain git pre-commit hooks, which work with every AI tool because they run in git itself.
+
+## Without any hook: the pre-commit reminder
+
+`AGENT.md` section 6.2 asks the agent, before each commit, to list the staged files (`git diff --cached --name-only`) and confirm that no `approved` document under `docs/` changed, unless the commit is the approval itself or an approved supersede. You can do the same check by hand before you accept a commit.
 
 ## Examples in this folder
 

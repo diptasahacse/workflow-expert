@@ -8,6 +8,7 @@ type: <feature-code | migration | config | dependency | scaffold | test-support 
 depends_on: []
 where: []
 risk: <low | medium | high>
+assignee: <agent role or person>
 ---
 
 <!-- Copy to docs/tasks/TK-NNN-<slug>.md. See skills/task-spec-writing/SKILL.md.

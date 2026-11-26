@@ -1,0 +1,22 @@
+# Project settings
+
+Edit this file when you set up the kit in a project. Agents read it at the start of every session (`AGENT.md` section 3). It is a setting file, not a staged document: it has no ID and needs no approval, but agents never edit it without the user's say-so.
+
+| Setting | Value | Notes |
+|---|---|---|
+| Project name | `<name>` | |
+| Project type(s) | `<to be decided at Stage 3 P1>` | See `docs/_project-types/README.md`. |
+| Situation | `<new project / existing project>` | Existing: follow the brownfield steps in `docs/_project-types/README.md`. |
+| Interview language | `<e.g. Bengali, English, or "match the user">` | Questions are asked in this language. |
+| Document language | `<e.g. English>` | Free text in documents. Field names, IDs and statuses stay in English. |
+| Approvers | `<name (role)>` | Solo: one name. Team: list per document type if they differ. |
+| Approval rule (several approvers) | `all named approvers` | Alternative: `any one approver`. |
+| Tie-breaker | `<name>` | Decides when approvers disagree. |
+| Default size | `propose per stage` | Light or full is proposed at every stage; the user confirms. |
+| Failed-attempt cap | `3` | Attempts at one task or one fix before stopping and asking the user. |
+| Hotfix follow-up limit | `2 working days` | |
+| Tech preferences | `<languages, frameworks, hosting, "none yet">` | Input to Stage 3; not decisions until approved there. |
+| Licence policy | `permissive licences allowed; ask for copyleft, source-available or unknown` | Changing this is a decision. |
+| Production access for agents | `none` | Agents never hold production credentials. |
+| Hooks installed | `<none / list>` | See `hooks/README.md`. |
+| Kit version | `0.2.0` | From `docs/KIT-VERSION` when the kit was copied. |

@@ -10,7 +10,7 @@ stage: 1 Vision (also C4 of the change flow)
 Understand what the user wants, why, for whom and under which constraints, before anything is planned. Write it down so another agent can build on it without asking again.
 
 ## Inputs
-- `AGENT.md` (Stage 1 and section 7)
+- `AGENT.md` (Stage 1, sections 7 and 9)
 - `docs/INDEX.md` and existing visions in `docs/visions/`
 - Approved decisions in `docs/decisions/`
 - For a change: the change request in `docs/changes/` and its impact map

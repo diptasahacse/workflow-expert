@@ -5,6 +5,9 @@ description: Use when interviewing the user about an idea, a change or a decisio
 
 # Interview technique
 
+## When
+Use it when interviewing the user about an idea, a change or a decision - to ask well-formed option-based questions, handle "help me decide", batch by topic and pause or resume safely.
+
 ## Question types and when to use each
 
 | Type | Use it to | Example shape |
@@ -63,4 +66,18 @@ Progress lives in the documents (interview log, checklist, open items, assumptio
 
 ## Language
 
-Ask in the user's preferred language. Store answers verbatim in the language the user gave them; do not translate the record. Front matter field names stay in English.
+Follow AGENT.md section 9.5: interview in the language set in `docs/PROJECT.md`, store answers verbatim, never translate the record.
+
+## Worked example
+
+```
+Topic 2 of 6: who uses the list (batch of 3)
+Q4 Who adds items?
+  1. Every family member (recommended: you said "everyone forgets to tell me")
+  2. Only parents
+  3. Something else, in your words
+  4. Help me decide
+User: 1
+Log: 2026-11-26 10:42  Q4 -> "1" (verbatim)
+Restate: "So any member can add items, and nobody approves additions. Right?"
+```

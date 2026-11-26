@@ -18,6 +18,10 @@ Keep the documents honest: the index matches the files, every ID mentioned exist
 - Progress updates in the index (implemented, verified; task ready, in progress, done, blocked)
 - Upstream issues or change requests for documents that disagree with code
 
+## Skills
+- `skills/change-request/SKILL.md`
+- `skills/bounce-back/SKILL.md`
+
 ## Never
 - Edit the content of an approved document; open a change request.
 - Change a status to `approved`; only the user approves.
@@ -25,7 +29,7 @@ Keep the documents honest: the index matches the files, every ID mentioned exist
 - Edit code.
 
 ## Checklist
-- [ ] Every file in `docs/` (except `_templates/`, `_project-types/` and `_design-history/`) is in the index, and every index row has a file.
+- [ ] Run the documentation audit checklist in `AGENT.md` section 6.6 (index rows match files and front matter, every ID exists).
 - [ ] Index status equals the file's front matter status.
 - [ ] Every ID in `traces`, `depends_on`, `supersedes`, `superseded_by` and code tags exists.
 - [ ] No approved document builds on a superseded or abandoned one.

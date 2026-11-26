@@ -16,7 +16,7 @@ description: Use when you find something an upstream document does not cover, co
 ## What to do
 
 1. **Stop** the current step. Do not guess and do not patch the upstream document.
-2. **Write** `docs/changes/UP-NNN-<slug>.md` with front matter (`id`, `title`, `status: proposed`, `approved:`, `traces`) and:
+2. **Write** `docs/changes/UP-NNN-<slug>.md` from `docs/_templates/upstream-issue.md`:
    - where you were (stage, task, file);
    - what is missing or wrong, with evidence (quotes, IDs, output);
    - which upstream document and stage it belongs to;
