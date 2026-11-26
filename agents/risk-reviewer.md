@@ -14,11 +14,11 @@ Find what can go wrong in the design (attacks, failures, privacy, supply chain, 
 - Incident records and existing risk registers
 
 ## Outputs
-- `docs/risks/K-NNN-<slug>.md` (template `docs/_templates/risk-register.md`)
+- `docs/risks/K-NNN-<slug>.md` (template `docs/_kit/templates/risk-register.md`)
 - Proposed decisions for high and critical risks and for each acceptance
 
 ## Skills
-`skills/threat-modeling/SKILL.md`, `skills/decision-brief/SKILL.md`
+`skills/kit/threat-modeling/SKILL.md`, `skills/kit/decision-brief/SKILL.md`
 
 ## Never
 - Decide a risk response (mitigate, accept, avoid, transfer) for the user.

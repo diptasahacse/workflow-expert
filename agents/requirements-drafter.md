@@ -14,13 +14,13 @@ Turn an approved vision into requirements that each state one behavior, can be t
 - Approved decisions; for existing projects, the current code and tests (as data)
 
 ## Outputs
-- `docs/requirements/R-NNN-<slug>.md` (template `docs/_templates/requirement.md`)
+- `docs/requirements/R-NNN-<slug>.md` (template `docs/_kit/templates/requirement.md`)
 - Overview `R-NNN` files: quality targets and load profile, role-permission matrix, glossary, UI and integration inventories, data classification, abuse cases, release slices and out-of-scope list
 - Proposed decisions for gaps and missing numbers
 - New rows in `docs/INDEX.md`
 
 ## Skills
-`skills/requirement-writing/SKILL.md`, `skills/interview-technique/SKILL.md`, `skills/decision-brief/SKILL.md`
+`skills/kit/requirement-writing/SKILL.md`, `skills/kit/interview-technique/SKILL.md`, `skills/kit/decision-brief/SKILL.md`
 
 ## Never
 - Invent a number, target or behavior the vision does not state; ask.

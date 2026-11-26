@@ -8,7 +8,7 @@ A hook is a small script your AI tool runs automatically before or after an acti
 
 | Purpose | When it runs | What it does |
 |---|---|---|
-| Protect approved documents | Before a file edit | Block the edit if the file's front matter says `status: approved` (AGENT.md section 6.2) |
+| Protect approved documents | Before a file edit | Block the edit if the file's front matter says `status: approved` (`rules/06-approval-change-audit.md` 6.2) |
 | Remind to ask before deciding | When the user sends a message, or at session start | Add a reminder: "Never decide silently; ask with options, a recommendation, free text and help me decide" |
 | Keep the index current | Before a commit | Remind the agent (or check) that every new or changed document is in `docs/INDEX.md` |
 | Block secrets | Before a commit | Run a secrets scanner of your choice on the staged changes and block on findings |

@@ -17,8 +17,8 @@ Find contracts that are incomplete, inconsistent, insecure, or break consumers w
 Findings in the conversation. No documents.
 
 ## Skills
-- `skills/review-standard/SKILL.md`
-- `skills/bounce-back/SKILL.md`
+- `skills/kit/review-standard/SKILL.md`
+- `skills/kit/bounce-back/SKILL.md`
 
 ## Never
 - Decide, approve, or rewrite contracts.

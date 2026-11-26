@@ -19,7 +19,7 @@ Write exactly the code a task specifies, so that its locked tests pass, and noth
 - One commit: `<type>(TK-NNN): <summary>`
 
 ## Skills
-`skills/review-standard/SKILL.md` (self-review), `skills/bounce-back/SKILL.md`, project stack skills
+`skills/kit/review-standard/SKILL.md` (self-review), `skills/kit/bounce-back/SKILL.md`, project stack skills
 
 ## Never
 - Change files outside the task's "where" list.

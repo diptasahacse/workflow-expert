@@ -5,8 +5,8 @@ Edit this file when you set up the kit in a project. Agents read it at the start
 | Setting | Value | Notes |
 |---|---|---|
 | Project name | `<name>` | |
-| Project type(s) | `<to be decided at Stage 3 P1>` | See `docs/_project-types/README.md`. |
-| Situation | `<new project / existing project>` | Existing: follow the brownfield steps in `docs/_project-types/README.md`. |
+| Project type(s) | `<to be decided at Stage 3 P1>` | See `docs/_kit/project-types/README.md`. |
+| Situation | `<new project / existing project>` | Existing: follow the brownfield steps in `docs/_kit/project-types/README.md`. |
 | Interview language | `<e.g. Bengali, English, or "match the user">` | Questions are asked in this language. |
 | Document language | `<e.g. English>` | Free text in documents. Field names, IDs and statuses stay in English. |
 | Approvers | `<name (role)>` | Solo: one name. Team: list per document type if they differ. |
@@ -19,4 +19,5 @@ Edit this file when you set up the kit in a project. Agents read it at the start
 | Licence policy | `permissive licences allowed; ask for copyleft, source-available or unknown` | Changing this is a decision. |
 | Production access for agents | `none` | Agents never hold production credentials. |
 | Hooks installed | `<none / list>` | See `hooks/README.md`. |
-| Kit version | `0.2.0` | From `docs/KIT-VERSION` when the kit was copied. |
+| Tool adapters | `<none yet: the agent proposes them on the first session, see rules/10-tool-setup.md>` | Tool, kit version and files created. |
+| Kit version | `0.3.0` | From `docs/_kit/KIT-VERSION` when the kit was copied. |

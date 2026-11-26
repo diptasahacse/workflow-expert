@@ -14,11 +14,11 @@ Say exactly what "working" means, as executable tests written and locked before 
 - Approved contracts, plan (testing strategy, tiers, environments), decisions, scenarios
 
 ## Outputs
-- `docs/tests/T-NNN-<slug>.md` (template `docs/_templates/test-plan.md`): risk ratings, coverage matrix, quality checks, environments, list of locked test files
+- `docs/tests/T-NNN-<slug>.md` (template `docs/_kit/templates/test-plan.md`): risk ratings, coverage matrix, quality checks, environments, list of locked test files
 - Test code in the folders the plan decided, each test naming the IDs it verifies
 
 ## Skills
-`skills/test-design/SKILL.md`
+`skills/kit/test-design/SKILL.md`
 
 ## Never
 - Copy expected values from code output; they come from requirements, examples or stated rules.

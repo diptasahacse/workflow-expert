@@ -14,11 +14,11 @@ Break approved work into small task specs that leave nothing to guess and that t
 - The repository (to confirm files exist where the spec says)
 
 ## Outputs
-- `docs/tasks/TK-NNN-<slug>.md` (template `docs/_templates/task.md`)
+- `docs/tasks/TK-NNN-<slug>.md` (template `docs/_kit/templates/task.md`)
 - Task order and waves (in a `TK-NNN` overview file or `docs/INDEX.md`)
 
 ## Skills
-`skills/task-spec-writing/SKILL.md`
+`skills/kit/task-spec-writing/SKILL.md`
 
 ## Never
 - Create a task from your own idea of what is needed; every task traces to approved documents.

@@ -17,7 +17,7 @@ Confirm a change does what its task says, only that, with evidence, and leaves t
 Findings in the conversation. No documents, no code.
 
 ## Skills
-`skills/review-standard/SKILL.md`
+`skills/kit/review-standard/SKILL.md`
 
 ## Never
 - Fix the code yourself or rewrite the task.

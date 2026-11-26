@@ -14,12 +14,12 @@ Fix the exact shape of every place where two parts meet, so nothing crosses a bo
 - Approved plan and decisions (API style, conceptual entities, folder tree, versioning policy)
 
 ## Outputs
-- `docs/contracts/C-NNN-<slug>.md` (template `docs/_templates/contract.md`), plus a machine-readable spec file with the same ID in its name where the plan chose one
+- `docs/contracts/C-NNN-<slug>.md` (template `docs/_kit/templates/contract.md`), plus a machine-readable spec file with the same ID in its name where the plan chose one
 - Inventories and the API standard as `C-NNN` documents
 - Proposed decisions for each standard rule, deviation, breaking change and destructive migration
 
 ## Skills
-`skills/decision-brief/SKILL.md`, `skills/bounce-back/SKILL.md`
+`skills/kit/decision-brief/SKILL.md`, `skills/kit/bounce-back/SKILL.md`
 
 ## Never
 - Add a field, endpoint, event or setting no requirement or decision asks for.

@@ -4,27 +4,26 @@ A plain-file development workflow that makes any AI coding agent work like a car
 
 - **For:** anyone building with an AI agent, solo or in a team, on any kind of project (web, mobile, command-line, library, data, embedded, ML, game, desktop, infrastructure, documentation).
 - **What it is:** markdown files only. No program to install. The agent reads `AGENT.md` and follows it.
-- **Version:** see `docs/KIT-VERSION` and `docs/KIT-CHANGELOG.md`.
+- **Version:** see `docs/_kit/KIT-VERSION` and `docs/_kit/KIT-CHANGELOG.md`.
 
 ## Folder map
 
 ```
-AGENT.md              the whole workflow (stages, documents, rules)
+AGENT.md              the router: rules that always apply, stage/role/skill map, where everything is
 CLAUDE.md GEMINI.md   entry files: import AGENT.md with @AGENT.md
 AGENTS.md             entry file for tools that read AGENTS.md
+stages/               one guide per stage (read only when working in that stage)
+rules/                cross-stage rules: documents, approval and change, safety, lanes, user dialogue, tool setup
 agents/               19 role files (interviewer, plan-author, implementer, reviewers, ...)
-skills/               9 how-to guides (interviewing, decisions, requirements, tests, ...)
+skills/kit/           9 how-to guides (interviewing, decisions, requirements, tests, ...)
+skills/project/       stack skills generated at Stage 3 for your chosen technology
 hooks/                optional example hooks (one tool, unverified)
 mcps/                 optional MCP capability suggestions
 docs/
   PROJECT.md          your project settings: edit first
-  INDEX.md            every document, its status, approval and progress
+  INDEX.md            route map + every document, its status, approval and progress
   HANDOFF.md          where work stopped (updated on pause)
-  QUICKSTART.md       one-page guide for you
-  GLOSSARY.md FAQ.md  terms; troubleshooting
-  _templates/         document templates
-  _project-types/     what changes per kind of project; brownfield; team; size
-  _design-history/    why the kit is built this way
+  _kit/               kit material: templates/, project-types/, design-history/, QUICKSTART, GLOSSARY, FAQ, version
   visions/ requirements/ plans/ decisions/ contracts/ tests/ risks/
   tasks/ scenarios/ changes/ evidence/      your project's documents
 ```
@@ -47,7 +46,7 @@ The documents in `docs/` are the state. Any agent in any tool can find where the
 
 ## Set up in a project
 
-1. Copy into the project root: `AGENT.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `agents/`, `skills/`, `docs/` (all of it). Optional: `hooks/`, `mcps/`. You may delete `docs/_design-history/` and `docs/scenarios/tiny-vision.md` (the worked example).
+1. Copy into the project root: `AGENT.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `stages/`, `rules/`, `agents/`, `skills/`, `docs/` (all of it). Optional: `hooks/`, `mcps/`. You may delete `docs/_kit/design-history/` and `docs/scenarios/tiny-vision.md` (the worked example).
 2. Edit `docs/PROJECT.md`: project name, new or existing project, interview language and document language (for example Bengali and English), approvers and tie-breaker, tech preferences, licence policy.
 3. Keep `docs/INDEX.md` empty (delete the example row comment if you like).
 4. Optional: install a hook from `hooks/` after checking it against your tool's current documentation.
@@ -55,7 +54,7 @@ The documents in `docs/` are the state. Any agent in any tool can find where the
 6. Open your AI tool in the project and say:
    > Read AGENT.md fully. Run the "where are we?" procedure. My idea is: <your idea in your own words>.
 
-For an existing codebase, add: "This is an existing project; start by recording the current stack and behavior as baseline decisions." Then read `docs/QUICKSTART.md`.
+For an existing codebase, add: "This is an existing project; start by recording the current stack and behavior as baseline decisions." Then read `docs/_kit/QUICKSTART.md`.
 
 ## Tool entry files
 
@@ -66,16 +65,16 @@ For an existing codebase, add: "This is an existing project; start by recording 
 | Codex CLI and other tools that read `AGENTS.md` | `AGENTS.md` (asks the agent to read `AGENT.md`) | Verify against your tool's current docs. |
 | Cursor, GitHub Copilot, others | Point the tool's project-instruction setting at `AGENT.md`, or start each session with "Read AGENT.md fully." | Verify against your tool's current docs. |
 
-Whatever the tool, the first-session sentence above always works.
+On the first session the agent proposes the tool-specific files it needs (for example `.claude/agents/` for Claude Code) and creates them after your one "yes": see `rules/10-tool-setup.md`. Whatever the tool, the first-session sentence above always works.
 
 ## Upgrading and extending
 
-- Upgrade: `AGENT.md` section 11.2 (replace kit files, keep your settings and documents).
-- Add a project role or skill: `AGENT.md` section 11.3.
+- Upgrade: `rules/11-kit-maintenance.md` 11.2 (replace kit files, keep your settings and documents).
+- Add a project role or skill: `rules/11-kit-maintenance.md` 11.3.
 
 ## Limitations
 
 - Rules are enforced by instructions, your reviews, the agent's self-check and the documentation audit; no program checks them.
 - Approval is recorded from the conversation; it is not a signature.
 - Hooks are unverified examples for one tool.
-- The kit has not yet been run end to end on a real project. See `AGENT.md` section 12 and `docs/_design-history/gap-audit-2026-11-27.md`.
+- The kit has not yet been run end to end on a real project. See `rules/12-known-limitations.md` and `docs/_kit/design-history/gap-audit-2026-11-27.md`.

@@ -1,6 +1,34 @@
 # Document index
 
-Every project document, one row each (AGENT.md section 5.5). Add the row when you create the file: that reserves the ID. Any agent that creates a document or changes its status updates this table in the same commit. The front matter in each file is the truth; if they differ, fix this table.
+## Where things live (route map)
+
+| What | Where |
+|---|---|
+| The workflow (read first) | `AGENT.md` |
+| Stage guides | `stages/01-vision.md` ... `stages/10-verify-and-sync.md` |
+| Cross-stage rules | `rules/` (documents, approval and change, rules, size and lanes, working with the user, tool setup, kit maintenance) |
+| Roles | `agents/<role>.md` (list in `AGENT.md` section 2) |
+| Kit skills / project skills | `skills/kit/<name>/SKILL.md` / `skills/project/<name>/SKILL.md` |
+| Templates | `docs/_kit/templates/<template>.md` |
+| Project type notes, quickstart, glossary, FAQ, kit version | `docs/_kit/` |
+| Project settings, handoff | `docs/PROJECT.md`, `docs/HANDOFF.md` |
+
+| ID prefix | Document | Folder | Written by |
+|---|---|---|---|
+| `V-` `N-` | Vision, vision notes | `docs/visions/` | interviewer |
+| `S-` | Scenario | `docs/scenarios/` | interviewer |
+| `R-` | Requirement | `docs/requirements/` | requirements-drafter |
+| `P-` `D-` | Plan, decision | `docs/plans/`, `docs/decisions/` | plan-author, dependency-vetter |
+| `C-` | Contract | `docs/contracts/` | contracts-author |
+| `T-` | Test plan | `docs/tests/` | test-author |
+| `K-` | Risk register | `docs/risks/` | risk-reviewer |
+| `TK-` | Task | `docs/tasks/` | task-deriver |
+| `CR-` `UP-` | Change request, upstream issue | `docs/changes/` | impact-analyst, any role |
+| `E-` | Evidence, readiness report | `docs/evidence/` | release-coordinator |
+
+## Document list
+
+Every project document, one row each (`rules/05-documents.md` 5.5). Add the row when you create the file: that reserves the ID. Any agent that creates a document or changes its status updates this table in the same commit. The front matter in each file is the truth; if they differ, fix this table.
 
 Status: `draft`, `proposed`, `approved`, `superseded`, `abandoned`.
 Progress (after approval): requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`; otherwise `-`.

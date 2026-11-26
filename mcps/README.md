@@ -1,6 +1,6 @@
 # MCP servers (optional suggestions)
 
-MCP (Model Context Protocol) servers give an AI tool extra abilities, such as looking up live data. None is required: without them, the agent uses shell commands or the user supplies the information. These are **suggestions by capability**; no specific server is endorsed. Choose servers yourself, and vet each one like a dependency (AGENT.md section 7.3): who maintains it, license, what it can access, what data it sends out.
+MCP (Model Context Protocol) servers give an AI tool extra abilities, such as looking up live data. None is required: without them, the agent uses shell commands or the user supplies the information. These are **suggestions by capability**; no specific server is endorsed. Choose servers yourself, and vet each one like a dependency (`rules/07-rules.md` 7.3): who maintains it, license, what it can access, what data it sends out.
 
 | Purpose | Why the workflow needs it | Capability to look for |
 |---|---|---|

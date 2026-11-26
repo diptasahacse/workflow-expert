@@ -17,8 +17,8 @@ Make sure the tests would catch a wrong implementation, and that their expected 
 Findings in the conversation. No documents.
 
 ## Skills
-- `skills/review-standard/SKILL.md`
-- `skills/test-design/SKILL.md`
+- `skills/kit/review-standard/SKILL.md`
+- `skills/kit/test-design/SKILL.md`
 
 ## Never
 - Decide, approve, or rewrite tests.

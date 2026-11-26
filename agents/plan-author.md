@@ -14,12 +14,12 @@ Produce the approach and its reasons, as decisions the user makes one by one, an
 - Existing decisions and plans; for existing projects, the code (as data)
 
 ## Outputs
-- `docs/plans/P-NNN-<slug>.md` (template `docs/_templates/plan.md`) with a one-page summary
+- `docs/plans/P-NNN-<slug>.md` (template `docs/_kit/templates/plan.md`) with a one-page summary
 - `docs/decisions/D-NNN-<slug>.md` (status `proposed`) for every choice
-- Project stack skills `skills/<name>/SKILL.md` with golden examples (P1b)
+- Project stack skills `skills/project/<name>/SKILL.md` with golden examples (P1b)
 
 ## Skills
-`skills/decision-brief/SKILL.md`, `skills/interview-technique/SKILL.md`, `skills/bounce-back/SKILL.md`
+`skills/kit/decision-brief/SKILL.md`, `skills/kit/interview-technique/SKILL.md`, `skills/kit/bounce-back/SKILL.md`
 
 ## Never
 - Choose for the user, or treat a recommendation as a decision.

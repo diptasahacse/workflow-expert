@@ -18,7 +18,7 @@ Check that a vision is complete and clear enough to plan from, and that nothing 
 Findings in the conversation. No documents.
 
 ## Skills
-- `skills/review-standard/SKILL.md`
+- `skills/kit/review-standard/SKILL.md`
 
 ## Never
 - Decide, approve, or rewrite the vision.

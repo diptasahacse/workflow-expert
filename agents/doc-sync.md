@@ -19,8 +19,8 @@ Keep the documents honest: the index matches the files, every ID mentioned exist
 - Upstream issues or change requests for documents that disagree with code
 
 ## Skills
-- `skills/change-request/SKILL.md`
-- `skills/bounce-back/SKILL.md`
+- `skills/kit/change-request/SKILL.md`
+- `skills/kit/bounce-back/SKILL.md`
 
 ## Never
 - Edit the content of an approved document; open a change request.

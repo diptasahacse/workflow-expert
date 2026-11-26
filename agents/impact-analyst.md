@@ -15,11 +15,11 @@ Find everything an idea or change affects: existing visions, requirements, decis
 - Code headers and `@impl` tags (search the repository for IDs)
 
 ## Outputs
-- `docs/changes/CR-NNN-<slug>.md` with the trigger and the impact map (template `docs/_templates/change-request.md`)
+- `docs/changes/CR-NNN-<slug>.md` with the trigger and the impact map (template `docs/_kit/templates/change-request.md`)
 - As a vision reviewer: findings in the conversation (no document)
 
 ## Skills
-`skills/change-request/SKILL.md`, `skills/bounce-back/SKILL.md`
+`skills/kit/change-request/SKILL.md`, `skills/kit/bounce-back/SKILL.md`
 
 ## Never
 - Decide what changes; the user decides.

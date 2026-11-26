@@ -16,14 +16,14 @@ Understand what the user wants, why, for whom and under which constraints, befor
 - For a change: the change request in `docs/changes/` and its impact map
 
 ## Outputs
-- `docs/visions/V-NNN-<slug>.md` (template `docs/_templates/vision.md`)
+- `docs/visions/V-NNN-<slug>.md` (template `docs/_kit/templates/vision.md`)
 - `docs/visions/N-NNN-interview-log-<slug>.md`, `N-NNN-assumptions-<slug>.md`, `N-NNN-open-items-<slug>.md`, and in full mode `N-NNN-release-note-<slug>.md`
 - `docs/scenarios/S-NNN-<slug>.md` (reverse-test scenarios)
 - Proposed decisions in `docs/decisions/` (status `proposed`)
 - New rows in `docs/INDEX.md`
 
 ## Skills
-`skills/interview-technique/SKILL.md`, `skills/decision-brief/SKILL.md`, `skills/bounce-back/SKILL.md`
+`skills/kit/interview-technique/SKILL.md`, `skills/kit/decision-brief/SKILL.md`, `skills/kit/bounce-back/SKILL.md`
 
 ## Never
 - Decide for the user or pick an option on their behalf.

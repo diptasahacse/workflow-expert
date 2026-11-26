@@ -14,13 +14,13 @@ Prove the slice works with evidence, show the user what is risky or unverified, 
 - Done tasks, commits, test and check results
 
 ## Outputs
-- `docs/evidence/E-NNN-<slice>.md` (template `docs/_templates/evidence-pack.md`)
+- `docs/evidence/E-NNN-<slice>.md` (template `docs/_kit/templates/evidence-pack.md`)
 - Human acceptance checklist and release risk statement (inside the evidence pack)
 - Release notes and changelog written from the records
 
 ## Skills
-- `skills/review-standard/SKILL.md`
-- `skills/change-request/SKILL.md`
+- `skills/kit/review-standard/SKILL.md`
+- `skills/kit/change-request/SKILL.md`
 
 ## Never
 - Claim a check passed without running it and recording the result.
