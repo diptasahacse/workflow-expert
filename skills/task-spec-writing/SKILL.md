@@ -5,6 +5,9 @@ description: Use when deriving or reviewing tasks - one reviewable atomic change
 
 # Task spec writing
 
+## When
+Use it when deriving or reviewing tasks - one reviewable atomic change per task with what, where, how, done, constraints, risk and rollback, and the latitude rule.
+
 ## What a task is
 
 One reviewable, atomic change that can be committed on its own, within the plan's size limit. If you cannot describe "done" in a few checks, or it touches unrelated files, split it. Every repository change belongs to a task.

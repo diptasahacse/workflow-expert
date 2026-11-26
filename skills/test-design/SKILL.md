@@ -5,6 +5,9 @@ description: Use when designing or reviewing tests - test levels, tests that fai
 
 # Test design
 
+## When
+Use it when designing or reviewing tests - test levels, tests that fail first, the oracle rule, locked tests, and risk-based test depth.
+
 ## Levels
 
 Map each requirement, quality target, abuse case, contract and migration to the **lowest level that can verify it**:

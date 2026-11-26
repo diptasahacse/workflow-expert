@@ -5,6 +5,9 @@ description: Use when presenting any consequential choice to the user - to choos
 
 # Decision brief
 
+## When
+Use it when presenting any consequential choice to the user - to choose the tier, write the full decision brief and produce the decision record in docs/decisions/.
+
 The agent proposes; only the user decides. A decision record is written with `status: proposed` and becomes `approved` only when the user approves it in the conversation.
 
 ## Tiers

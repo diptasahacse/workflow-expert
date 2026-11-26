@@ -16,6 +16,10 @@ Attack the plan to find where it fails before code exists. Run a second, separat
 ## Outputs
 Findings in the conversation. No documents.
 
+## Skills
+- `skills/review-standard/SKILL.md`
+- `skills/threat-modeling/SKILL.md`
+
 ## Never
 - Decide, approve, or rewrite the plan.
 - Edit any document.

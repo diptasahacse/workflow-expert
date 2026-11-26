@@ -5,6 +5,9 @@ description: Use when reviewing a change (or self-reviewing before asking for re
 
 # Review standard
 
+## When
+Use it when reviewing a change (or self-reviewing before asking for review) - spec match first, then evidence, decisions, code health, tests, security, docs and scope.
+
 Review in this order. Stop at the first blocker and report it; do not polish code that does the wrong thing.
 
 1. **Spec match.** Does the change deliver every "what" item of the task, and nothing else? Compare with the requirement's acceptance criteria, not with the author's description.

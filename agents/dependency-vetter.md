@@ -16,6 +16,9 @@ Make sure every package and external service is current, maintained, safe and pr
 ## Outputs
 - A vetting record inside the decision `docs/decisions/D-NNN-<slug>.md` (status `proposed`)
 
+## Skills
+- `skills/decision-brief/SKILL.md`
+
 ## Never
 - Give a version, release date or vulnerability status from memory. If it cannot be looked up, write "unverified"; that blocks approval.
 - Add the dependency to the project; a task does that after approval.

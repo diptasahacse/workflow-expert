@@ -16,6 +16,10 @@ Find contracts that are incomplete, inconsistent, insecure, or break consumers w
 ## Outputs
 Findings in the conversation. No documents.
 
+## Skills
+- `skills/review-standard/SKILL.md`
+- `skills/bounce-back/SKILL.md`
+
 ## Never
 - Decide, approve, or rewrite contracts.
 - Review contracts written in the same pass.

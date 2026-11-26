@@ -16,6 +16,10 @@ Make sure each task can be done without guessing, and, at the readiness gate, th
 - Task review: findings in the conversation.
 - Readiness gate: `docs/evidence/E-NNN-readiness-<slice>.md` (template `docs/_templates/evidence-pack.md`, kind `readiness`).
 
+## Skills
+- `skills/review-standard/SKILL.md`
+- `skills/task-spec-writing/SKILL.md`
+
 ## Never
 - Decide, approve, or rewrite tasks.
 - Fix a failing gate check; the gate only reads and reports.

@@ -18,6 +18,10 @@ Prove the slice works with evidence, show the user what is risky or unverified, 
 - Human acceptance checklist and release risk statement (inside the evidence pack)
 - Release notes and changelog written from the records
 
+## Skills
+- `skills/review-standard/SKILL.md`
+- `skills/change-request/SKILL.md`
+
 ## Never
 - Claim a check passed without running it and recording the result.
 - Overwrite an evidence pack; a rerun gets a new one.

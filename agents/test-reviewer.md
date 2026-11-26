@@ -16,6 +16,10 @@ Make sure the tests would catch a wrong implementation, and that their expected 
 ## Outputs
 Findings in the conversation. No documents.
 
+## Skills
+- `skills/review-standard/SKILL.md`
+- `skills/test-design/SKILL.md`
+
 ## Never
 - Decide, approve, or rewrite tests.
 - Review tests written in the same pass.

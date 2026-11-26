@@ -5,6 +5,9 @@ description: Use when drafting or reviewing requirements - EARS statements, one 
 
 # Requirement writing
 
+## When
+Use it when drafting or reviewing requirements - EARS statements, one behavior each, Given/When/Then acceptance criteria, verification methods and the smell check.
+
 ## One behavior per requirement
 
 A requirement states one observable behavior of the system, for one actor, in one situation. If you need "and" to join two behaviors, write two requirements.

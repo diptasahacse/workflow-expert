@@ -15,6 +15,10 @@ Find requirements that cannot be tested, can be read two ways, contradict each o
 ## Outputs
 Findings in the conversation. No documents.
 
+## Skills
+- `skills/review-standard/SKILL.md`
+- `skills/requirement-writing/SKILL.md`
+
 ## Never
 - Decide, approve, or rewrite requirements.
 - Review requirements in the same pass that drafted them.

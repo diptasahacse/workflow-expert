@@ -5,6 +5,9 @@ description: Use in risk review or for a change request's risk delta - assets, a
 
 # Threat modeling
 
+## When
+Use in risk review or for a change request's risk delta - assets, actors, trust boundaries, a STRIDE-style walk, abuse cases and a rated risk register.
+
 ## 1. Agree the frame with the user
 
 - **Assets:** what is worth protecting (accounts, personal data, money, availability, reputation).
