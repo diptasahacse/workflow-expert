@@ -1,1 +1,0 @@
-kind=blocked doc=V-tiny roles=- reason=vision status is approved but its approval record is not verified

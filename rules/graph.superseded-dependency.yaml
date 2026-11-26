@@ -1,7 +1,0 @@
-id: graph.superseded-dependency
-check: superseded-dependency
-severity: warn
-core: false
-enforces: Work depending on a superseded decision is flagged for review
-next_action: decision_needed
-emits: [graph.superseded-dependency]

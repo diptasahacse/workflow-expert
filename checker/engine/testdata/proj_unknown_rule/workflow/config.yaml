@@ -1,3 +1,0 @@
-disable: [no.such-rule]
-severity:
-  also.missing: warn

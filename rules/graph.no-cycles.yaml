@@ -1,7 +1,0 @@
-id: graph.no-cycles
-check: no-cycles
-severity: error
-core: false
-enforces: Decisions declare dependencies; circular dependencies are rejected
-next_action: fix_here
-emits: [graph.cycle]

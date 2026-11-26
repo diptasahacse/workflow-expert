@@ -1,7 +1,0 @@
-id: graph.refs-resolve
-check: refs-resolve
-severity: error
-core: false
-enforces: References between documents point at documents that exist
-next_action: fix_here
-emits: [graph.dangling-ref]

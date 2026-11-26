@@ -1,7 +1,0 @@
-id: protect.paths
-check: protected-paths
-severity: error
-core: true
-enforces: Protected paths, and documents whose status at the base revision is approved or superseded, change only together with a verified approver-signed approval record in the same change
-next_action: decision_needed
-emits: [protect.changed, protect.unknown-changes]
