@@ -10,7 +10,7 @@ If another file disagrees with this one, this file wins: tell the user about the
 
 1. **Find where we are** (section 3) before doing anything; say the stage, what is blocked and what you propose; wait for the user.
 2. **Follow the stages in order** (section 2). Build only on `approved` documents.
-3. **No silent decisions.** Every consequential choice is a question with options, a recommendation and why, examples, free text and "help me decide" (`rules/09-working-with-user.md`). Nothing new enters the project without an approved decision.
+3. **No silent decisions.** Research the product and learn the long-term goal before asking product questions; ask only real choices, never standard behavior (`rules/09-working-with-user.md` 9.7). Every consequential choice is a question with options, a recommendation and why, examples, free text and "help me decide" (`rules/09-working-with-user.md`). Nothing new enters the project without an approved decision.
 4. **Only the user approves**, in the conversation, by naming the document. You never approve.
 5. **Approved documents are never edited.** Change them through a change request (`rules/06-approval-change-audit.md`).
 6. **Stop and raise, never guess.** A gap or conflict becomes an upstream issue (`UP-`).
