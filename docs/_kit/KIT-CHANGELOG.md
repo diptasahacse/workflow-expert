@@ -3,6 +3,9 @@
 Changes to the workflow kit itself, not to your project. The current version is in `docs/_kit/KIT-VERSION`.
 Versioning: **major** when a stage, status, ID prefix, front matter field or rule changes meaning; **minor** for new guidance or files; **patch** for wording.
 
+## 0.6.5 (2026-11-27)
+- Stage 1 gets step V2a: ask the long-term goal first, offer research (user decides), write a research note (new template `research-note.md`, `N-NNN-research-<slug>.md`); standard behavior becomes sourced assumptions confirmed in one bundle instead of interview questions. New `rules/09-working-with-user.md` 9.7 (ask only real choices that matter to the goal); every recommendation must be tied to the long-term goal or research and appear in the question text. Vision template gains "Long-term goal". Interviewer role and interview-technique skill updated. Pilot entry 10.
+
 ## 0.6.4 (2026-11-27)
 - New `rules/14-reading-budget.md` 14.5: stay inside the project folder; never browse sibling or parent folders to infer context; ask the user for any outside path first. Pilot entry 9.
 

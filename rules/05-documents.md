@@ -7,7 +7,7 @@ File name: `<ID>-<slug>.md`, the slug in lowercase words joined by hyphens (`R-0
 | Prefix | Document | Folder |
 |---|---|---|
 | `V-` | Vision | `docs/visions/` |
-| `N-` | Vision note: interview log, assumptions, open items, release note | `docs/visions/` |
+| `N-` | Vision note: interview log, assumptions, open items, research note, release note | `docs/visions/` |
 | `A-` | Assumption entry, inside an assumptions note | `docs/visions/` |
 | `S-` | Scenario (reverse test) | `docs/scenarios/` |
 | `R-` | Requirement (sub-IDs `R-004.1`) | `docs/requirements/` |

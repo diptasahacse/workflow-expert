@@ -20,6 +20,9 @@ Technology and API choices go in parked_for_plan. Only the user approves; then f
 ## Why
 <the problem today and why it is worth solving>
 
+## Long-term goal
+<where the user wants this to be in one, three and five years; the yardstick every recommendation is measured against>
+
 ## Who
 <users and other people affected>
 

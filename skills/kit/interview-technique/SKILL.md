@@ -24,7 +24,7 @@ Mix the types within a topic; do not run one type for a whole interview.
 
 ## Question format
 
-Every question has: numbered options, a recommendation with its reason, examples drawn from the user's idea, a free-text option, and "help me decide". If your tool has a structured question feature, you may use it, but keep all five parts.
+Every question has: numbered options, a recommendation with its reason tied to the user's long-term goal (or a research finding), examples drawn from the user's idea, a free-text option, and "help me decide". If your tool has a structured question feature, you may use it, but keep all five parts.
 
 Worked example (topic: who uses it):
 
@@ -81,3 +81,13 @@ User: 1
 Log: 2026-11-26 10:42  Q4 -> "1" (verbatim)
 Restate: "So any member can add items, and nobody approves additions. Right?"
 ```
+
+## Before you ask: goal, research, filter
+
+1. **Goal first.** Ask the long-term goal (one, three, five years) and record it. Without it no recommendation can be grounded.
+2. **Offer research.** Ask whether to research comparable products (web, links the user gives, or skip). If yes, write the research note (`research-note.md`) and base questions on it.
+3. **Filter every question** (`rules/09-working-with-user.md` 9.7): ask only real choices that matter to the goal and are not answered by research or approved documents. Standard behavior (for example one account per email address) is recorded as an assumption with a source and confirmed in one bundle, never interviewed.
+4. **Recommendation always.** State it with the goal or research reason, and put it in the question text as well as the option description.
+
+Bad: "Should one email be able to register twice?" (standard; assume no and show it in the bundle).
+Good: "Should comments appear immediately or after your approval?" Recommended: after approval, because your three-year goal is a public platform and most blog platforms moderate first.
