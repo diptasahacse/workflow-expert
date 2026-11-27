@@ -14,3 +14,4 @@ Entry kinds: **gap** (kit says nothing), **conflict** (two files disagree), **fr
 | 6 | 2026-11-27 | Init | friction | The agent asked "Generate any adapter files?" although the rule says none are needed. Expected: report in one line, no question. | fixed: rule 10 step 3 |
 | 7 | 2026-11-27 | Init | bug | The "Tool adapters" row in `docs/PROJECT.md` was written with two cells (Notes column dropped). | fixed: rule 10 step 4 says keep the Notes column |
 | 8 | 2026-11-27 | Init | gap | puku-cli's conventions unknown to the kit. | fixed: the kit no longer lists tools; each agent adapts to its own tool (rule 10, 0.6.3) |
+| 9 | 2026-11-27 | Stage 1 | skipped/gap | The agent listed sibling folders outside the project (`blog-app`, an old Node project) and asked Q4 "what exists today" from them. No rule forbade reading outside the project; Situation is already answered at init. | fixed: rule 14.5, AGENTS.md item 9 (0.6.4) |

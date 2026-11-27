@@ -3,6 +3,9 @@
 Changes to the workflow kit itself, not to your project. The current version is in `docs/_kit/KIT-VERSION`.
 Versioning: **major** when a stage, status, ID prefix, front matter field or rule changes meaning; **minor** for new guidance or files; **patch** for wording.
 
+## 0.6.4 (2026-11-27)
+- New `rules/14-reading-budget.md` 14.5: stay inside the project folder; never browse sibling or parent folders to infer context; ask the user for any outside path first. Pilot entry 9.
+
 ## 0.6.3 (2026-11-27)
 - `rules/10-tool-setup.md` no longer lists tools or their conventions. Every agent knows its own tool: it prepares itself (entry file, agents, skills) in that tool's way, asks one "yes" only if files are needed, never guesses an unsure convention. Replaces the table and the unlisted-tool discovery of 0.6.2.
 
