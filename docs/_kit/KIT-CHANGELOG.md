@@ -3,6 +3,9 @@
 Changes to the workflow kit itself, not to your project. The current version is in `docs/_kit/KIT-VERSION`.
 Versioning: **major** when a stage, status, ID prefix, front matter field or rule changes meaning; **minor** for new guidance or files; **patch** for wording.
 
+## 0.6.2 (2026-11-27)
+Pilot fixes (`docs/_kit/PILOT-LOG.md` 5-7): `rules/10-tool-setup.md` gains "A tool that is not in the table" (discover instruction file, agent and skill locations from the tool's documentation, cite sources, mark unverified, then propose); a tool that needs no files is reported in one line without a question; the Notes column of the "Tool adapters" row is kept. `AGENTS.md` 2.1 updated.
+
 ## 0.6.1 (2026-11-27)
 Pilot fixes (`docs/_kit/PILOT-LOG.md`):
 - `rules/09-working-with-user.md`: new 9.1a (use the tool's choice picker when it has one; examples are placeholders, never personal data from context) and a settings-bundle rule in 9.3; init in `AGENTS.md` 2.2 asks all settings as one bundle with recommended values.

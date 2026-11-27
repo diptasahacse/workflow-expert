@@ -83,7 +83,7 @@ The workflow is the same in every tool; only the glue differs. On the first sess
 
 1. Identify the tool you are running in. If unsure, ask the user.
 2. Look in `docs/PROJECT.md` row "Tool adapters": if your tool is listed with the current kit version, stop; it is set up.
-3. Otherwise read `rules/10-tool-setup.md`, tell the user exactly which files you would create for your tool, and wait for one "yes".
+3. Otherwise read `rules/10-tool-setup.md`. Tool in its table: say which files you would create and wait for one "yes", or say in one line that none are needed. Tool not in its table: discover the tool's conventions from its documentation, cite the sources and mark unconfirmed facts unverified, then propose.
 4. Create them, record them in `docs/PROJECT.md`, and commit (`chore: set up <tool> adapter`).
 
 Adapter files are generated copies of the sources in `agents/` and `skills/`. The sources are the truth; never edit an adapter file. In a part repository with a pointer file, first confirm the relative path to the workflow home exists and holds `AGENTS.md` and `docs/INDEX.md`; if not, stop and ask the user for the path (`rules/13-multi-part.md` 13.5).
