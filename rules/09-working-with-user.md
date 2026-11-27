@@ -16,6 +16,12 @@ Q7 (minor, bundle "lists"): Can one person be in several family lists?
   4. Help me decide
 ```
 
+### 9.1a Use the tool's choice UI when it has one
+
+If your tool offers an interactive question picker (for example Claude Code's question tool), use it for every question of 9.1 instead of a typed numbered menu. Put the recommended option first and mark it "(Recommended)"; put the reason in its description; include "Help me decide" as one of the options; the picker's built-in "Other" is the free-text option. Pickers usually take a few questions per call (Claude Code: up to 4, each with 2 to 4 options), so group related questions in one call. If your tool has no picker, use the text format above. The format of 9.1 is the same either way, and applies to every question, including names and other settings.
+
+Examples inside questions come from the user's own idea or are placeholders such as `<name> (owner)`. Never put personal data taken from context (a real name, an email address) into an example.
+
 ### 9.2 "Help me decide" and "I don't know"
 **Teach** (each option in plain words with one example), **narrow** (one or two questions that remove options), **recommend** (a pick and why). If the user still does not know, record an assumption with the recommended default, mark it for confirmation, and park it with a named stage and deadline. Never choose silently.
 
@@ -24,6 +30,7 @@ Q7 (minor, bundle "lists"): Can one person be in several family lists?
 - Minor decisions: bundles by topic (about seven at most), each with a recommendation; the user may answer "accept all recommendations" and change single items.
 - Show progress after each batch ("topic 3 of 8 done").
 - Do not ask what an approved document already answers.
+- **Settings bundle.** Initial settings (`docs/PROJECT.md`, first-session init `AGENTS.md` 2.2) are asked together, not one by one: show the whole settings table at once with a recommended value in every row, using the question format of 9.1 (a picker call of up to 4 questions where the tool has one, otherwise one text message). The user answers "accept all" or changes single rows. Never split one row into follow-up questions (for example approver and tie-breaker are one question); values you cannot know (a name) are shown as `<name>` placeholders and asked in the same bundle.
 
 ### 9.4 Summaries for approval
 See 6.1. One screen; link to the full document.

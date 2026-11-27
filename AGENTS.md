@@ -92,7 +92,7 @@ Adapter files are generated copies of the sources in `agents/` and `skills/`. Th
 
 Run it when `docs/PROJECT.md` still holds its `<...>` placeholders, before Stage 1 or Stage 0. It works from a plain copy of the kit; no script is needed.
 
-1. Tell the user what init does, then ask, one question at a time in the format of `rules/09-working-with-user.md` 9.1:
+1. Tell the user what init does, then ask for all settings together as a bundle (`rules/09-working-with-user.md` 9.1, 9.1a and 9.3): a recommended value in every row, the user answers "accept all" or changes rows. The settings are:
    - **Situation:** new project or existing code (existing: Stage 0 follows).
    - **Layout:** single project, monorepo of parts, or workflow home plus separate part repositories (`rules/13-multi-part.md`); the parts and their locations.
    - **Languages** for interviews and documents; **approvers**, approval rule and tie-breaker; **tech preferences** (inputs, not decisions); **licence policy**; failed-attempt cap and hotfix follow-up limit (accept the defaults or change them).

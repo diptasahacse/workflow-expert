@@ -3,6 +3,10 @@
 Changes to the workflow kit itself, not to your project. The current version is in `docs/_kit/KIT-VERSION`.
 Versioning: **major** when a stage, status, ID prefix, front matter field or rule changes meaning; **minor** for new guidance or files; **patch** for wording.
 
+## 0.6.1 (2026-11-27)
+Pilot fixes (`docs/_kit/PILOT-LOG.md`):
+- `rules/09-working-with-user.md`: new 9.1a (use the tool's choice picker when it has one; examples are placeholders, never personal data from context) and a settings-bundle rule in 9.3; init in `AGENTS.md` 2.2 asks all settings as one bundle with recommended values.
+
 ## 0.6.0 (2026-11-27)
 Gap-audit decisions:
 - Living feature documents: `docs/features/` with `F-` IDs, template `feature.md`, status `active` or `retired`, updated by tasks, checked by `doc-sync`.

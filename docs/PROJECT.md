@@ -22,4 +22,4 @@ Edit this file when you set up the kit in a project. Agents read it at the start
 | Production access for agents | `none` | Agents never hold production credentials. |
 | Hooks installed | `<none / list>` | See `hooks/README.md`. |
 | Tool adapters | `<none yet: the agent proposes them on the first session, see rules/10-tool-setup.md>` | Tool, kit version and files created. |
-| Kit version | `0.6.0` | From `docs/_kit/KIT-VERSION` when the kit was copied. |
+| Kit version | `0.6.1` | From `docs/_kit/KIT-VERSION` when the kit was copied. |
