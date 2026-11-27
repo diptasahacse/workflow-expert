@@ -9,9 +9,9 @@
 **Steps.**
 1. Derive tasks only from approved documents, never from your own idea of what is needed.
 2. Check coverage both ways: everything approved is covered by a task; every task traces back.
-3. Each task is one reviewable atomic change within the plan's size limit. Types: feature, migration, config or infrastructure, dependency addition, scaffold, test support, documentation sync, risk mitigation, runbook, spike. Anything that changes the repository belongs to a task.
+3. Each task is one reviewable atomic change within the plan's size limit. Types: feature, migration, config or infrastructure, dependency addition, scaffold, test support, documentation sync, user documentation, risk mitigation, runbook, spike. A task may carry an optional size S/M/L set by the user. Anything that changes the repository belongs to a task.
 4. **Full spec:** what (requirement IDs), where (exact files from the approved tree; create or modify), how (decision IDs, golden example, approved packages, contracts), done (locked tests and checks), constraints (locked files, architecture rules), risk (mitigations, rollback), assignee (agent or human), context pack (the IDs the task needs plus the global decisions).
-5. **Order:** a dependency graph without cycles, grouped into waves of tasks that do not touch the same files. Walking skeleton first, then slice 1, then later slices. Human or external tasks (accounts, keys, purchases, store listings) are nodes the graph waits on.
+5. **Order:** a dependency graph without cycles, grouped into waves of tasks that do not touch the same files. Walking skeleton first, then slice 1, then later slices. **The walking skeleton includes the pipeline:** tasks that build, test and deploy to a test environment, proven by pushing a trivial change through it end to end before any feature task (deploy may be marked N/A, with the user's confirmation, where the product has no deployment). Human or external tasks (accounts, keys, purchases, store listings) are nodes the graph waits on.
 6. **Rolling wave:** full specs for the current and next slice, outlines for later ones.
 7. High-risk tasks get an independent review. The user reads high-risk specs plus a sample, then approves.
 

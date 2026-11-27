@@ -39,3 +39,8 @@ A machine-readable spec file may sit next to it: C-NNN-<slug>.<format>. -->
 
 ## Interface skeletons
 <files to create as stubs that fail with "not implemented">
+
+## Review rounds
+<!-- Filled during validation (rules/08-size-validation-lanes.md 8.2). Keep as written at approval. -->
+| Round | Reviewer | Blocker | Important | Minor | Note (for example: second reviewer, seeded check) |
+|---|---|---|---|---|---|

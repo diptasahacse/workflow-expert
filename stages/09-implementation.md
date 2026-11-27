@@ -14,7 +14,7 @@
 5. **Red:** write unit tests for internals; run them; record the failing run.
 6. **Green:** implement within the latitude rule (7.10).
 7. **Checks:** locked tests, architecture rules, scope (only the task's "where" files changed), approved dependencies only, no secrets.
-8. Update code headers and tags (7.7), feature documentation and implementation notes in the task.
+8. Update code headers and tags (7.7), the feature document `F-NNN` the task changes or creates (`docs/features/`, template `feature.md`; set `verified` to this commit), and implementation notes in the task.
 9. Self-check (3.4), then a separate `code-reviewer` pass, deeper for high-risk tasks.
 10. Show the user the result and evidence. When the user accepts: one atomic commit (7.8); INDEX progress `done`.
 11. After the failed-attempt cap (7.11): stop, set progress `blocked`, report with evidence.

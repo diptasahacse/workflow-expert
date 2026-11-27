@@ -37,6 +37,10 @@ Keep the documents honest: the index matches the files, every ID mentioned exist
 - [ ] Feature docs, diagrams, API and schema docs match the code.
 - [ ] Multi-part projects (`rules/13-multi-part.md` 13.11): every task `part` and contract `provider`/`consumers` exists in the Parts list; commits in a part repository name an existing `TK-` ID of that part; done tasks record their code commit.
 - [ ] Decision review-by dates and accepted-risk review dates: overdue ones reported.
+- [ ] Feature documents (`F-`): `verified` matches the latest commit that touched their `covers` files; differences are reported; stale ones are updated by a task, not by you.
+- [ ] Adopted baseline documents: `covers` paths exist (`rules/06-approval-change-audit.md` 6.6).
+- [ ] The index is split or archived per `rules/05-documents.md` 5.5 and 5.6 when it is large; archived rows match files in `docs/_archive/`.
+- [ ] Review logs: every validated document has a "Review rounds" table; a full-mode document with a clean first round records a second reviewer or seeded check.
 
 ## Report
 Differences found, what was fixed in the index, and the upstream issues or change requests opened.

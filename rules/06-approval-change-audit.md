@@ -11,7 +11,7 @@
 
 ### 6.2 Protecting approved documents
 
-Never edit an `approved` document. The only exception is marking it `superseded` (status and `superseded_by`) after the replacing change request is approved. Typos go through a light change request too. Without a program, protection has three layers:
+Never edit an `approved` document. The only exceptions are marking it `superseded` (status and `superseded_by`) after the replacing change request is approved, and an editorial fix under the lane in `rules/08-size-validation-lanes.md` 8.3. Typos go through a light change request too. Without a program, protection has three layers:
 1. this rule, checked in the self-check (3.4) and by `doc-sync`;
 2. optional hooks that block edits to files with `status: approved` (`hooks/README.md`);
 3. a pre-commit reminder: before each commit, list the staged files (`git diff --cached --name-only`) and confirm no `approved` document under `docs/` changed, unless the commit is the approval itself or an approved supersede.
@@ -49,7 +49,7 @@ When a downstream stage finds a gap or conflict, write `docs/changes/UP-NNN-<slu
 
 Run it when the user asks ("run the documentation audit"), at the end of Stage 10, and when 3.1 finds the index out of date. Report findings; fix only INDEX rows; route everything else through upstream issues or change requests.
 
-- [ ] Every file in `docs/` (except `_kit/`, folder `README.md` files and the helper files `PROJECT.md`, `INDEX.md`, `HANDOFF.md`) has an INDEX row, and every row has a file.
+- [ ] Every file in `docs/` (except `_kit/`, `_archive/` (indexed in `INDEX-archive.md`), `design/`, folder `README.md` files, `changes/EDITORIAL-LOG.md`, and the helper files `PROJECT.md`, `INDEX.md`, `INDEX-*.md`, `HANDOFF.md`, `INBOX.md`) has an INDEX row, and every row has a file.
 - [ ] INDEX status and approved columns equal the front matter.
 - [ ] Every `approved` document has a filled `approved` line; nothing is built on a `draft` or `proposed` document.
 - [ ] Every ID in `traces`, `depends_on`, `supersedes`, `superseded_by`, document text and code tags exists; no ID is used twice.
@@ -58,3 +58,7 @@ Run it when the user asks ("run the documentation audit"), at the end of Stage 1
 - [ ] Every public unit in changed code has an `@impl` tag pointing to an approved document.
 - [ ] Overdue decision review-by dates and accepted-risk review dates listed.
 - [ ] Open UP- and CR- documents listed with their age.
+- [ ] Feature documents (`F-`) have status `active` or `retired`, a recent `verified` value and `covers` paths that exist; they are the only documents exempt from the approved-documents checks above.
+- [ ] Baseline documents: every `adopted` row has `covers` paths that exist (in multi-part projects `part:path` with a part in `docs/PROJECT.md`).
+- [ ] Every entry in `docs/changes/EDITORIAL-LOG.md` has a date, the document, old and new text and the user's words; no entry changes meaning.
+- [ ] Archived rows point to files in `docs/_archive/`; no active document traces to an archived non-approved one.

@@ -54,3 +54,8 @@ Technology and API choices go in parked_for_plan. Only the user approves; then f
 
 ## Links
 Interview log: <N-NNN> · Assumptions: <N-NNN> · Open items: <N-NNN> · Scenarios: <S-NNN, ...>
+
+## Review rounds
+<!-- Filled during validation (rules/08-size-validation-lanes.md 8.2). Keep as written at approval. -->
+| Round | Reviewer | Blocker | Important | Minor | Note (for example: second reviewer, seeded check) |
+|---|---|---|---|---|---|

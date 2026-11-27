@@ -5,6 +5,7 @@ A plain-file development workflow that makes any AI coding agent work like a car
 - **For:** anyone building with an AI agent, solo or in a team, on any kind of project (web, mobile, command-line, library, data, embedded, ML, game, desktop, infrastructure, documentation).
 - **What it is:** markdown files only. No program to install. The agent reads `AGENTS.md` and follows it.
 - **Version:** see `docs/_kit/KIT-VERSION` and `docs/_kit/KIT-CHANGELOG.md`.
+- **Check it on a real project:** `docs/_kit/PILOT-CHECKLIST.md`.
 
 ## Folder map
 
@@ -21,6 +22,8 @@ docs/
   PROJECT.md          your project settings: edit first
   INDEX.md            route map + every document, its status, approval and progress
   HANDOFF.md          where work stopped (updated on pause)
+  INBOX.md            ideas not yet ready for a vision
+  features/ design/ _archive/   living feature docs; design assets; closed documents
   _kit/               kit material: templates/, project-types/, QUICKSTART, GLOSSARY, FAQ, version
   visions/ requirements/ plans/ decisions/ contracts/ tests/ risks/
   tasks/ scenarios/ changes/ evidence/      your project's documents
@@ -46,7 +49,7 @@ The documents in `docs/` are the state. Any agent in any tool can find where the
 
 1. Copy into the project root: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `stages/`, `rules/`, `agents/`, `skills/`, `docs/` (all of it). Optional: `hooks/`. You may delete `docs/scenarios/tiny-vision.md` (the worked example).
 2. Edit `docs/PROJECT.md`: project name, new or existing project, interview language and document language (for example Bengali and English), approvers and tie-breaker, tech preferences, licence policy.
-3. Keep `docs/INDEX.md` empty (delete the example row comment if you like).
+3. Keep `docs/INDEX.md` empty (delete the example row comment if you like). The agent also runs a first-session init (`AGENTS.md` 2.2) that asks for these settings and creates the missing folders, so steps 2 and 3 can be done in the conversation.
 4. Optional: install a hook from `hooks/` after checking it against your tool's current documentation.
 5. Commit: `docs: add workflow kit <version>`.
 6. Open your AI tool in the project and say:

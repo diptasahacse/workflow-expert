@@ -11,7 +11,8 @@
 | Kit skills / project skills | `skills/kit/<name>/SKILL.md` / `skills/project/<name>/SKILL.md` |
 | Templates | `docs/_kit/templates/<template>.md` |
 | Project type notes, quickstart, glossary, FAQ, kit version | `docs/_kit/` |
-| Project settings, handoff | `docs/PROJECT.md`, `docs/HANDOFF.md` |
+| Project settings, handoff, idea inbox | `docs/PROJECT.md`, `docs/HANDOFF.md`, `docs/INBOX.md` |
+| Design assets, archive | `docs/design/`, `docs/_archive/` |
 
 | ID prefix | Document | Folder | Written by |
 |---|---|---|---|
@@ -25,13 +26,14 @@
 | `TK-` | Task | `docs/tasks/` | task-deriver |
 | `CR-` `UP-` | Change request, upstream issue | `docs/changes/` | impact-analyst, any role |
 | `E-` | Evidence, readiness report | `docs/evidence/` | release-coordinator |
+| `F-` | Feature document (living) | `docs/features/` | tasks that change the feature |
 
 ## Document list
 
 Every project document, one row each (`rules/05-documents.md` 5.5). Add the row when you create the file: that reserves the ID. Any agent that creates a document or changes its status updates this table in the same commit. The front matter in each file is the truth; if they differ, fix this table.
 
 Status: `draft`, `proposed`, `approved`, `superseded`, `abandoned`.
-Progress (after approval): requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`; baseline documents of an adopted area `adopted`; otherwise `-`.
+Progress (after approval): requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`; baseline documents of an adopted area `adopted`; archived rows `archived`; otherwise `-`. Feature documents (`F-`) have status `active` or `retired`.
 
 | ID | Title | Type | Status | Approved (date, by) | Progress | Path |
 |---|---|---|---|---|---|---|

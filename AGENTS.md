@@ -86,7 +86,20 @@ The workflow is the same in every tool; only the glue differs. On the first sess
 3. Otherwise read `rules/10-tool-setup.md`, tell the user exactly which files you would create for your tool, and wait for one "yes".
 4. Create them, record them in `docs/PROJECT.md`, and commit (`chore: set up <tool> adapter`).
 
-Adapter files are generated copies of the sources in `agents/` and `skills/`. The sources are the truth; never edit an adapter file.
+Adapter files are generated copies of the sources in `agents/` and `skills/`. The sources are the truth; never edit an adapter file. In a part repository with a pointer file, first confirm the relative path to the workflow home exists and holds `AGENTS.md` and `docs/INDEX.md`; if not, stop and ask the user for the path (`rules/13-multi-part.md` 13.5).
+
+### 2.2 First-session init (new project)
+
+Run it when `docs/PROJECT.md` still holds its `<...>` placeholders, before Stage 1 or Stage 0. It works from a plain copy of the kit; no script is needed.
+
+1. Tell the user what init does, then ask, one question at a time in the format of `rules/09-working-with-user.md` 9.1:
+   - **Situation:** new project or existing code (existing: Stage 0 follows).
+   - **Layout:** single project, monorepo of parts, or workflow home plus separate part repositories (`rules/13-multi-part.md`); the parts and their locations.
+   - **Languages** for interviews and documents; **approvers**, approval rule and tie-breaker; **tech preferences** (inputs, not decisions); **licence policy**; failed-attempt cap and hotfix follow-up limit (accept the defaults or change them).
+2. Write the answers into `docs/PROJECT.md` (the user confirms the table before you save it).
+3. Check the document folders exist (`docs/visions` ... `docs/evidence`, `docs/features`, `docs/design`, `docs/_archive`) and that `docs/INDEX.md`, `docs/HANDOFF.md` and `docs/INBOX.md` exist; create any that are missing from the folder READMEs and templates.
+4. Run the tool setup (2.1). For separate part repositories, offer the pointer file for each (`docs/_kit/templates/part-repo-pointer.md`).
+5. Commit: `docs: initialize workflow`. Then run the "where are we?" procedure (3.1).
 
 ## 3. Where are we? Session start, resume, self-check
 
@@ -96,7 +109,7 @@ Run it at the start of every session, when the user says "where are we?" or "res
 
 0. If this repository's `AGENTS.md` is a **pointer file** (it names a workflow home elsewhere), read the workflow home's `AGENTS.md` first and do everything below there (`rules/13-multi-part.md`); you work only on tasks for this repository's part.
 1. Read this file, `docs/PROJECT.md` and `docs/HANDOFF.md`.
-2. Read `docs/INDEX.md` (the map of where everything lives, and the list of every document).
+2. Read `docs/INDEX.md` (the map of where everything lives, and the list of active documents; if it is split, only the area indexes you need). Follow the reading budget in `rules/14-reading-budget.md`.
 3. Confirm the index against the files: list the docs folders; every file must have a row and every row a file; each row's status must equal the file's front matter. The front matter is the truth. Fix index rows (a `docs:` commit) and tell the user what you fixed.
 4. Find open work first: open change requests (`CR-`, not `approved`/`abandoned`), open upstream issues (`UP-`), tasks `in progress` or `blocked`.
 5. Find the stage with the table in 3.2: the first row that matches, read top to bottom.
@@ -131,6 +144,8 @@ The user asks for a bug fix, hotfix, refactor or dependency upgrade: use the wor
 
 - **Pause or session end:** update `docs/HANDOFF.md` (date and tool, stage and step, last done, next step, questions waiting on the user, open issues, uncommitted work) and commit it with the work.
 - **Resume:** run 3.1. The handoff note says where to pick up; the statuses say what is true. If they disagree, trust the statuses and tell the user.
+- **Waiting on the user:** when a gate or answer is pending, record it under "Waiting on the user" in `docs/HANDOFF.md`, continue only work that does not depend on it (other parts, unaffected tasks), never approve or assume an answer, and re-ask first thing next session.
+- **Context filling up:** stop adding material, update the handoff note and tell the user to restart the session (`rules/14-reading-budget.md` 14.3).
 - **Mid-interview:** the interview log, assumptions and open items hold the state. Continue with the first unanswered item.
 - **Another tool:** the files are the whole state. Any tool can resume.
 
@@ -164,6 +179,7 @@ Section numbers (for example "7.5") are stable and are used across all files. Fi
 | 11 Maintaining the kit: version, upgrade, adding roles and skills | `rules/11-kit-maintenance.md` |
 | 12 Known limitations | `rules/12-known-limitations.md` |
 | 13 Multi-part projects: several services, apps or repositories; parts list; pointer files; cross-repo tasks and order | `rules/13-multi-part.md` |
+| 14 Reading budget: what to read, search by ID, when the context window fills | `rules/14-reading-budget.md` |
 
 Read `rules/13-multi-part.md` whenever `docs/PROJECT.md` lists more than one part or a pointer file sends you to another repository. Read the rules files when the task needs them. Always read `rules/07-rules.md` before the first implementation task and `rules/09-working-with-user.md` before the first interview.
 
@@ -183,6 +199,7 @@ docs/
   PROJECT.md                  project settings (approvers, languages, caps, tool adapters)
   INDEX.md                    route map + every document with status, approval, progress
   HANDOFF.md                  where work stopped and what is next
+  INBOX.md                    ideas not yet ready for a vision (no approval)
   _kit/                       kit material, not project state: templates/, project-types/,
                               QUICKSTART.md, GLOSSARY.md, FAQ.md,
                               KIT-VERSION, KIT-CHANGELOG.md
@@ -197,6 +214,9 @@ docs/
   tasks/         TK-          task-deriver; implementer adds implementation notes
   changes/       CR-, UP-     impact-analyst (CR); any role that finds a gap (UP)
   evidence/      E-           release-coordinator; task-reviewer (readiness); implementer (task evidence)
+  features/      F-           living feature documents; updated by the tasks that change a feature
+  design/                     design assets and LINKS.md (not staged documents)
+  _archive/                   closed documents and INDEX-archive.md
 ```
 
 Reviewers write no documents; they report findings in the conversation (or a findings note the user asks for). `doc-sync` maintains `docs/INDEX.md`. Nobody writes into another role's output; raise an upstream issue instead.

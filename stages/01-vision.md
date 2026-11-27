@@ -7,9 +7,9 @@
 **Inputs.** The user's idea; `docs/INDEX.md`; existing visions; `docs/PROJECT.md`.
 
 **Steps.**
-1. **V1 Intake.** Write the idea in the user's own words in the interview log.
+1. **V1 Intake.** Write the idea in the user's own words in the interview log. Read `docs/INBOX.md`: pull in related items and mark them used.
 2. **V2 Match.** Propose "extend an existing vision" or "new vision", with candidates and a recommendation. The user confirms before you edit anything. An approved vision changes only through the change flow. A large idea may be split into several visions (parts or modules); propose the split as a decision.
-3. **V3 Interview.** Build a coverage checklist for this idea: users, goals, non-goals, anti-goals, edge cases, constraints (budget, time, platforms, regulations), success measures, prior art, current state (existing system or process). Ask in small topic batches; show progress after each batch; end with "anything to add?".
+3. **V3 Interview.** Build a coverage checklist for this idea: users, goals, non-goals, anti-goals, edge cases, constraints (budget, time, platforms, regulations), success measures, what users must be taught or told (onboarding, help, guides), prior art, current state (existing system or process). Ask in small topic batches; show progress after each batch; end with "anything to add?".
 4. **V4 Understanding.** Mix question types (why, scenario, contrast, failure, edge case, trade-off, prior art). After each topic restate your understanding and ask if it is right. Keep the assumption ledger. Check answers against earlier answers and existing visions; raise contradictions. Build a case matrix (who does what in which situation).
 5. **V5 Release note and FAQ** (full mode). Write "what users will see": a short release note and the questions users would ask.
 6. **V6 Reverse test.** Write example scenarios from your understanding, including near-miss and "must NOT happen" ones. The user accepts or rejects each. A rejection means your understanding is wrong: back to V3.

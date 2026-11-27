@@ -38,3 +38,8 @@ When <trigger>, the <system> shall <response>.
 <!-- Quality target variant: replace the statement with
 Measure: <...>  Target: <...>  Conditions: <load profile R-NNN>  Method: <...>
 Window / error budget / overload behavior: <for service levels> -->
+
+## Review rounds
+<!-- Filled during validation (rules/08-size-validation-lanes.md 8.2). Keep as written at approval. -->
+| Round | Reviewer | Blocker | Important | Minor | Note (for example: second reviewer, seeded check) |
+|---|---|---|---|---|---|

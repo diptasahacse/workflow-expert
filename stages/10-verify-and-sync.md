@@ -13,7 +13,7 @@
 4. **Release risk statement:** open and accepted risks, active waivers, known issues, rollback plan, what was not verified.
 5. **Go or no-go** is the user's decision. No-go sends each failure to its stage. A failed requirement is fixed, deferred by change request, or waived by decision; never silently dropped.
 6. **Release** per the plan: build once, promote the same artifact, staged or flagged rollout, smoke checks and monitors, rollback if they fail. Production steps need the user's explicit confirmation (7.5).
-7. **Sync:** INDEX progress `verified`; feature docs, diagrams and API and schema docs checked against the code (differences go through the normal flow); decision review-by dates and the risk register updated through change requests; changelog and release notes written from the records. Run the documentation audit (6.6).
+7. **Sync:** INDEX progress `verified`; feature documents (`F-`, `verified` up to date), diagrams and API and schema docs checked against the code (differences go through the normal flow); decision review-by dates and the risk register updated through change requests; changelog and release notes written from the records. Run the documentation audit (6.6), then archive closed documents if the user agrees (`rules/05-documents.md` 5.6) and propose an index split if the index is large (5.5).
 8. **Retrospective:** propose changes to skills, golden examples or this workflow as decisions.
 9. **Outcome review** (later, on a date agreed with the user): compare real behavior with targets and the vision's success measures; misses open new visions, change requests or risk updates.
 

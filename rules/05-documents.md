@@ -20,6 +20,7 @@ File name: `<ID>-<slug>.md`, the slug in lowercase words joined by hyphens (`R-0
 | `CR-` | Change request (also test-defect records) | `docs/changes/` |
 | `UP-` | Upstream issue (bounce-back) | `docs/changes/` |
 | `E-` | Evidence pack, readiness report | `docs/evidence/` |
+| `F-` | Feature document (living: what a feature does now) | `docs/features/` |
 
 **Taking a new ID.** Next number = the highest number with that prefix in `docs/INDEX.md` and in the folder, plus one. **Reserve it** by adding the INDEX row (status `draft`) in the same commit that creates the file. In a team working on parallel branches, the ID first merged to the main branch keeps its number; the other is renumbered before merge (file name, `id`, and every reference). A large project may give each module a subfolder (`docs/requirements/orders/R-012-cancel-order.md`); IDs stay unique project-wide.
 
@@ -44,9 +45,11 @@ traces: [V-001]        # IDs this document comes from
 | Contract | `version`, `kind` (api/schema/event/integration/module/config/ui/inventory/standard), `provider` and `consumers` (parts; multi-part projects) |
 | Test plan | `locked` (yes/no), `test_files` (list) |
 | Risk register | `scale` (where the rating anchors are) |
-| Task | `type`, `depends_on`, `where` (list of files, relative to the part root), `risk` (low/medium/high), `assignee`, `part` (multi-part projects: `rules/13-multi-part.md`) |
+| Task | `type`, `depends_on`, `where` (list of files, relative to the part root), `risk` (low/medium/high), `assignee`, `part` (multi-part projects: `rules/13-multi-part.md`), `size` (optional S/M/L, set by the user) |
 | Change request | `affects` (list), `kind` (change/test-defect) |
 | Evidence pack | `kind` (slice/task/readiness), `commits` |
+| Feature document | `status` is `active` or `retired` (no approval), `part`, `covers`, `verified` (commit or date last checked against the code) |
+| Slices (overview document in requirements) | per slice: `target_date` and `size` (S/M/L), both set by the user; the agent never invents them |
 | Baseline document (Stage 0, any type) | `baseline: yes`, `confidence` (high/medium/low), `covers` (list of files or folders the document describes; `part:path` in multi-part projects) |
 | Any replaced document | `superseded_by` |
 
@@ -68,9 +71,11 @@ draft -> proposed -> approved -> superseded
 | `superseded` | Replaced by the document in `superseded_by`. Kept, never deleted. |
 | `abandoned` | Dropped by the user's decision. Kept, never deleted. |
 
+**Feature documents (`F-`) are the one living type.** They are not approved. Their status is `active` or `retired`, and the tasks that change a feature edit its document in the same commit. The rule that approved documents are never edited (`rules/06-approval-change-audit.md` 6.2) does not apply to them; every other document type follows the lifecycle above.
+
 There is no separate "deprecated" status: a contract version still in use but scheduled for removal stays `approved` and gets a decision that sets the removal date; when removed, it becomes `superseded`.
 
-Progress after approval is tracked only in the INDEX `Progress` column: requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`; baseline documents of an adopted area `adopted` (Stage 0). A baseline document traces to the baseline vision, or to the files in `covers` where no vision exists yet; the files it covers define the "adopted area" that Stage 0 checks.
+Progress after approval is tracked only in the INDEX `Progress` column: requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`; baseline documents of an adopted area `adopted` (Stage 0); archived rows `archived` (5.6). A baseline document traces to the baseline vision, or to the files in `covers` where no vision exists yet; the files it covers define the "adopted area" that Stage 0 checks.
 
 ### 5.4 Traceability
 
@@ -86,3 +91,11 @@ To find everything affected by a change, search the repository for the ID. Keep 
 ### 5.5 docs/INDEX.md
 
 One row per document: ID, title, type, status, approved (date and approver), progress, path. Whoever creates a document or changes its status updates the row in the same commit. `doc-sync` checks it at the end of every stage; the documentation audit (6.6) checks it on demand.
+
+#### Scaling the index
+
+`docs/INDEX.md` stays the route map, the open work and the active documents. When it passes about 150 rows, the agent proposes a split (a decision for the user): each document folder may hold an `INDEX-<area>.md` for its rows, and `docs/INDEX.md` links to them and keeps the rows of open work. The agent reads the main index and only the area indexes it needs (`rules/14-reading-budget.md`). A row lives in exactly one index.
+
+### 5.6 Archiving
+
+To keep a long project readable, closed documents may be moved to `docs/_archive/` (mirroring the original folder, same file name and ID) and their rows to `docs/_archive/INDEX-archive.md` with Progress `archived` and the new path. Archive only: documents with status `superseded` or `abandoned`, closed change requests and upstream issues, and the evidence packs of verified slices. Never archive an `approved` document that an active document still traces to. Archive at the end of Stage 10 or when the user asks, in a `docs:` commit; IDs are never reused, and a reference by ID still resolves through the archive index.

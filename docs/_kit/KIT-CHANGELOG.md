@@ -3,6 +3,20 @@
 Changes to the workflow kit itself, not to your project. The current version is in `docs/_kit/KIT-VERSION`.
 Versioning: **major** when a stage, status, ID prefix, front matter field or rule changes meaning; **minor** for new guidance or files; **patch** for wording.
 
+## 0.6.0 (2026-11-27)
+Gap-audit decisions:
+- Living feature documents: `docs/features/` with `F-` IDs, template `feature.md`, status `active` or `retired`, updated by tasks, checked by `doc-sync`.
+- `docs/design/` for design assets and an external-links index; `docs/INBOX.md` for ideas not yet ready for a vision.
+- New lanes in `rules/08-size-validation-lanes.md`: editorial fix (with `docs/changes/EDITORIAL-LOG.md`), prototype, retirement.
+- Roadmap light: optional slice `target_date` and S/M/L size, optional task `size`, set by the user only.
+- User documentation is handled as requirements and tasks; Stage 1 asks what users must be taught.
+- The walking skeleton includes the build, test and deploy-to-test pipeline (Stages 3, 7, 8).
+- Index scaling and archiving (`rules/05-documents.md` 5.5, 5.6, `docs/_archive/`); new `rules/14-reading-budget.md`.
+- First-session init procedure (`AGENTS.md` 2.2); waiting-on-user and context-filling rules (3.3); pointer-path check in setup (2.1).
+- Reviewer logging: "Review rounds" table in document templates and a zero-finding check (rule 8.2).
+- Stage 0 area addenda (new `P-` documents instead of editing the baseline plan); audit and `doc-sync` checks for baseline, feature, editorial and archive items.
+- `docs/_kit/PILOT-CHECKLIST.md`.
+
 ## 0.5.0 (2026-11-27)
 - New `rules/13-multi-part.md`: one workflow for a single project, a monorepo of several parts, or a workflow home plus separate part repositories. Parts list in `docs/PROJECT.md` (new `Layout` and `Parts` rows), `part` field on tasks, `provider` and `consumers` on contracts, `part:path` in baseline `covers`, producer-first task order, two-commit task bookkeeping across repositories, end-to-end checks in the workflow home, reserved root names, doc-sync checks.
 - New template `docs/_kit/templates/part-repo-pointer.md` for part repositories; `AGENTS.md` 3.1 step 0 follows a pointer file to the workflow home.

@@ -8,7 +8,7 @@
 
 **Steps.**
 1. **Documents:** all upstream documents for the slice `approved`, none superseded or under an open change request; every vision statement covered; every requirement has a verification; every task traces back; every decision, contract, locked test and mitigation covered by a task; no parked items, open items or unresolved decisions; locked tests exist and fail for the right reason; dependencies and project skills approved; task specs complete; no decision past its review-by date.
-2. **Setup:** environments can be created as planned; agents have no production credentials; scaffolds and golden examples exist; chosen hooks or guards installed; external prerequisites (accounts, keys, domains, budget) available.
+2. **Setup:** the build, test and deploy-to-test pipeline ran a trivial change end to end (or deploy is confirmed N/A); environments can be created as planned; agents have no production credentials; scaffolds and golden examples exist; chosen hooks or guards installed; external prerequisites (accounts, keys, domains, budget) available.
 3. **Report:** each check, pass or fail, source document, stage to return to on failure, and what could not be checked.
 4. A failing check is fixed in its own stage or **waived by a decision** (approver, reason, risk accepted, expiry). Waivers of high-risk checks are major decisions. There is no other kind of waiver.
 5. Existing code: current rule violations are known debt; only new or worse violations fail. Debt reduction becomes tasks.

@@ -91,7 +91,7 @@ The change flow (`rules/06-approval-change-audit.md` 6.3) is unchanged and runs 
 
 ## 13.10 Reserved names in the workflow home
 
-These names at the root of the workflow home belong to the kit: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `stages/`, `rules/`, `agents/`, `skills/`, `hooks/`, `docs/`. The folder tree decided at Stage 3 (and the area chosen in Stage 0) must not use them for application code. Nested folders are fine (`apps/web/docs/` is not a clash).
+These names at the root of the workflow home belong to the kit: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `stages/`, `rules/`, `agents/`, `skills/`, `hooks/`, `docs/`, and `prototypes/` (prototype lane, `rules/08-size-validation-lanes.md` 8.3). The folder tree decided at Stage 3 (and the area chosen in Stage 0) must not use them for application code. Nested folders are fine (`apps/web/docs/` is not a clash).
 
 Suggested defaults for layout B, overridable by decision: `apps/`, `services/`, `packages/` for parts, and `tests/` or the part's own test folder for tests. Layout A: application code in `src/` unless the project already has a structure.
 

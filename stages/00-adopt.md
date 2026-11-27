@@ -28,6 +28,8 @@
 6. **A6 Debt register.** List violations of the plan's conventions and architecture rules in the area as known debt. No obligation to fix; the user may promote items to tasks.
 7. **A7 Validation and exit.** Reviewers (separate passes) check the hypotheses against the code and the gap list. The user confirms or corrects every hypothesis, then approves the baseline documents. Mark their rows `adopted` in `docs/INDEX.md` (Progress column) and write the covered area into `docs/HANDOFF.md`.
 
+**Further areas.** Adopt another area only when a change touches it, in the order the changes need (across parts, in the change's producer-first order). The first adoption writes the baseline plan `P-NNN-baseline`; each later area adds a short **area addendum**, a new `P-NNN` that traces to the baseline plan, instead of editing the approved one. Baseline decisions from earlier areas are reused; a new fact that contradicts one goes through the change flow.
+
 **Outputs.**
 - `docs/decisions/D-NNN-<slug>.md` baseline decisions (template `decision.md`)
 - `docs/visions/V-NNN-baseline-<slug>.md` (once); `docs/requirements/R-NNN-<slug>.md` and `docs/contracts/C-NNN-<slug>.md` for the area (usual templates plus `baseline`, `confidence`, `covers`)

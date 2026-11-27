@@ -43,3 +43,8 @@ Progress (ready / in progress / done / blocked) is tracked in docs/INDEX.md. -->
 
 ## Implementation notes
 <!-- Filled by the implementer: local decisions within the latitude rule, failing and passing runs, commit. -->
+
+## Review rounds
+<!-- Filled during validation (rules/08-size-validation-lanes.md 8.2). Keep as written at approval. -->
+| Round | Reviewer | Blocker | Important | Minor | Note (for example: second reviewer, seeded check) |
+|---|---|---|---|---|---|

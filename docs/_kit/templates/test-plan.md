@@ -35,3 +35,8 @@ After the user approves, set locked: yes. Locked tests change only through a cha
 
 ## Summary for approval
 <high-risk requirements and their tests (user reads these); random sample; non-code verifications>
+
+## Review rounds
+<!-- Filled during validation (rules/08-size-validation-lanes.md 8.2). Keep as written at approval. -->
+| Round | Reviewer | Blocker | Important | Minor | Note (for example: second reviewer, seeded check) |
+|---|---|---|---|---|---|

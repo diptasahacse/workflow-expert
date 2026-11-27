@@ -34,3 +34,8 @@ Risk items use sub-IDs K-NNN.1, K-NNN.2. Every response is the user's decision. 
 | K-NNN.1 | | | | | | | mitigate / accept / avoid / transfer | |
 
 <!-- Money, personal data, security, data loss, irreversible: at least high. High and critical are major decisions. -->
+
+## Review rounds
+<!-- Filled during validation (rules/08-size-validation-lanes.md 8.2). Keep as written at approval. -->
+| Round | Reviewer | Blocker | Important | Minor | Note (for example: second reviewer, seeded check) |
+|---|---|---|---|---|---|

@@ -56,3 +56,8 @@ Foundation: <...> · Walking skeleton: <...> · Slices: <...>
 | From vision | Decision |
 |---|---|
 | <item> | <D-NNN> |
+
+## Review rounds
+<!-- Filled during validation (rules/08-size-validation-lanes.md 8.2). Keep as written at approval. -->
+| Round | Reviewer | Blocker | Important | Minor | Note (for example: second reviewer, seeded check) |
+|---|---|---|---|---|---|
