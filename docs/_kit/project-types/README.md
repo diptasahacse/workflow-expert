@@ -100,13 +100,9 @@ Each section lists what changes in: **Requirements** (Stage 2), **Quality target
 The user decides stack and conventions at Stage 3 P1. Plan a walking skeleton first.
 
 ### Existing project (brownfield)
-Before the first change:
-1. **Record the as-is.** Detect the stack, folders, build and test commands. Record each as a baseline decision (`D-`) with `status: proposed`; the user marks what is wrong.
-2. **Record as-is behavior** for the modules you will touch as baseline requirements and contracts, marked as hypotheses with a confidence level. Confirm them with characterization tests (tests that capture current behavior) and the user.
-3. **Known debt.** Existing rule violations are listed in the readiness report as known debt; only new or worse violations fail.
-4. **Impact analysis before change.** Use `agents/impact-analyst.md` on the touched area: callers, data, tests, deployments.
-5. Add workflow headers and tags only to files a task touches; do not retrofit the whole codebase.
+Run **Stage 0 Adopt** (`stages/00-adopt.md`) for the area the next change touches, before Stage 1. In short: a read-only survey, baseline decisions you confirm, a scoped area, baseline requirements and contracts marked as hypotheses with confidence, existing tests mapped and characterization tests added, known debt listed, no code changed.
 
+Rules that hold for the whole project: adoption is incremental (document only what you touch); add workflow headers and tags only to files a task touches; use `agents/impact-analyst.md` on the touched area (callers, data, tests, deployments); existing rule violations are known debt and only new or worse ones fail.
 ### Solo or team
 Approvers are listed in `docs/PROJECT.md`.
 - **Solo:** the one approver approves everything.

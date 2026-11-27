@@ -47,6 +47,7 @@ traces: [V-001]        # IDs this document comes from
 | Task | `type`, `depends_on`, `where` (list of files), `risk` (low/medium/high), `assignee` |
 | Change request | `affects` (list), `kind` (change/test-defect) |
 | Evidence pack | `kind` (slice/task/readiness), `commits` |
+| Baseline document (Stage 0, any type) | `baseline: yes`, `confidence` (high/medium/low), `covers` (list of files or folders the document describes) |
 | Any replaced document | `superseded_by` |
 
 Field names, IDs and status values stay in English; free text uses the document language (9.5).
@@ -69,7 +70,7 @@ draft -> proposed -> approved -> superseded
 
 There is no separate "deprecated" status: a contract version still in use but scheduled for removal stays `approved` and gets a decision that sets the removal date; when removed, it becomes `superseded`.
 
-Progress after approval is tracked only in the INDEX `Progress` column: requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`.
+Progress after approval is tracked only in the INDEX `Progress` column: requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`; baseline documents of an adopted area `adopted` (Stage 0). A baseline document traces to the baseline vision, or to the files in `covers` where no vision exists yet; the files it covers define the "adopted area" that Stage 0 checks.
 
 ### 5.4 Traceability
 

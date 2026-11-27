@@ -13,7 +13,8 @@ Ask **"Where are we?"** The agent runs the procedure in `AGENTS.md` section 3 an
 
 | You see in `docs/INDEX.md` | You are in |
 |---|---|
-| no documents | Stage 1 Vision |
+| no documents, new project | Stage 1 Vision |
+| no documents, but your code already exists (or your change touches code no `adopted` document covers) | Stage 0 Adopt |
 | vision approved, requirements not approved | Stage 2 Requirements |
 | each type approved in order | the next stage (full table in `AGENTS.md` section 3.2) |
 | tasks `ready` or `in progress` | Stage 9 Implementation |

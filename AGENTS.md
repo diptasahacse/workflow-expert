@@ -23,12 +23,13 @@ If another file disagrees with this one, this file wins: tell the user about the
 
 ## 2. Map: stages, roles, skills
 
-The flow: `1 Vision -> 2 Requirements -> 3 Plan -> 4 Contracts -> 5 Test design -> 6 Risk review -> 7 Tasks -> 8 Readiness gate -> 9 Implementation -> 10 Verify and sync`. A gap found downstream goes back as an upstream issue (`UP-`) or a change request (`CR-`).
+The flow: `1 Vision -> 2 Requirements -> 3 Plan -> 4 Contracts -> 5 Test design -> 6 Risk review -> 7 Tasks -> 8 Readiness gate -> 9 Implementation -> 10 Verify and sync`. An **existing project** first runs `0 Adopt` for the area it will change (incremental, never the whole system at once). A gap found downstream goes back as an upstream issue (`UP-`) or a change request (`CR-`).
 
 Every stage guide has the same parts: Purpose, Inputs, Steps, Outputs, Done when, Light mode, Agents and skills, Bounce-back, Example. Every stage starts with the size check, ends with validation rounds, the self-check, approval, an INDEX update and a commit.
 
 | # | Stage | Guide (read when working in it) | Author role | Reviewer roles | Output folder |
 |---|---|---|---|---|---|
+| 0 | Adopt (existing projects, per area) | `stages/00-adopt.md` | plan-author, requirements-drafter, contracts-author, test-author | requirements-reviewer, contracts-reviewer, test-reviewer, impact-analyst | `docs/decisions/`, `docs/requirements/`, `docs/contracts/`, `docs/tests/`, `docs/plans/` |
 | 1 | Vision | `stages/01-vision.md` | interviewer | impact-analyst, vision-reviewer-architecture | `docs/visions/`, `docs/scenarios/` |
 | 2 | Requirements | `stages/02-requirements.md` | requirements-drafter | requirements-reviewer | `docs/requirements/` |
 | 3 | Plan | `stages/03-plan.md` | plan-author, dependency-vetter | plan-adversary | `docs/plans/`, `docs/decisions/`, `skills/project/` |
@@ -109,6 +110,7 @@ Never rely on memory from earlier sessions. Statuses in files decide.
 | An open upstream issue | Resolve it with the user before any work that depends on it |
 | An open change request | Finish the change flow (`rules/06-approval-change-audit.md` 6.3) |
 | A task `in progress` | Resume Stage 9 for that task |
+| Code exists but `docs/INDEX.md` has no `adopted` documents, or the next change touches files no `adopted` area covers | Stage 0 Adopt for that area, then continue below |
 | No vision, or the user brings a new idea | Stage 1 Vision, step V1 |
 | A vision in `draft` or `proposed` | Stage 1 at the first unfinished step (interview log, open items) |
 | Vision approved; requirements missing or not approved | Stage 2 |
@@ -151,7 +153,7 @@ Section numbers (for example "7.5") are stable and are used across all files. Fi
 | Section | File |
 |---|---|
 | 1 Operating summary, 2 Map (stages, roles, skills, tool setup), 3 Where are we, 10 Folder map | `AGENTS.md` (this file) |
-| Stages 1-10 (the old "section 4") | `stages/NN-<name>.md`, see the table in section 2 |
+| Stages 0-10 (the old "section 4") | `stages/NN-<name>.md`, see the table in section 2 |
 | 5 Documents: IDs, front matter, status, traceability, INDEX | `rules/05-documents.md` |
 | 6 Approval, protecting approved documents, change flow, upstream issues, decisions, documentation audit | `rules/06-approval-change-audit.md` |
 | 7 Rules: decisions, dependencies, safety, evidence, code headers, commits, tests, latitude, failed work | `rules/07-rules.md` |
@@ -169,7 +171,7 @@ Read the rules files when the task needs them. Always read `rules/07-rules.md` b
 AGENTS.md                      this file: the router (read first); the file most tools auto-read
 CLAUDE.md, GEMINI.md          one-line entry files that import AGENTS.md
 README.md                     what the kit is and how to set it up
-stages/NN-<name>.md           one guide per stage (read when in that stage)
+stages/NN-<name>.md           one guide per stage: 00 adopt, 01-10 the flow (read when in that stage)
 rules/NN-<topic>.md           rules that apply across stages
 agents/<role>.md              one file per role
 skills/kit/<name>/SKILL.md    the kit's how-to guides (fixed)

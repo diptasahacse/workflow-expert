@@ -3,6 +3,11 @@
 Changes to the workflow kit itself, not to your project. The current version is in `docs/_kit/KIT-VERSION`.
 Versioning: **major** when a stage, status, ID prefix, front matter field or rule changes meaning; **minor** for new guidance or files; **patch** for wording.
 
+## 0.4.0 (2026-11-27)
+- New Stage 0 Adopt (`stages/00-adopt.md`): bring an existing project under the workflow incrementally, one area at a time (read-only survey, baseline decisions, scoped area, baseline vision/requirements/contracts as hypotheses with confidence, test mapping and characterization tests, known debt). Next-step table and stage map in `AGENTS.md` route to it.
+- Front matter for baseline documents (`baseline`, `confidence`, `covers`) and the INDEX progress value `adopted`.
+- The brownfield section of `docs/_kit/project-types/README.md` now points to Stage 0.
+
 ## 0.3.0 (2026-11-27)
 - AGENTS.md is now a short router (rules that always apply, stage/role/skill map, where-are-we procedure, section index, folder map). Detail moved out, text unchanged: `stages/01-...10-*.md` (one guide per stage) and `rules/` (documents, approval and change, rules, size and lanes, working with the user, kit maintenance, known limitations). Section numbers are unchanged.
 - New `rules/10-tool-setup.md`: automatic, confirmed tool adapter setup on the first session (Claude Code, Codex, Gemini, Cursor, Copilot); `docs/PROJECT.md` gains a "Tool adapters" row.

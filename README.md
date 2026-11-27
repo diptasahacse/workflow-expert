@@ -52,7 +52,7 @@ The documents in `docs/` are the state. Any agent in any tool can find where the
 6. Open your AI tool in the project and say:
    > Read AGENTS.md fully. Run the "where are we?" procedure. My idea is: <your idea in your own words>.
 
-For an existing codebase, add: "This is an existing project; start by recording the current stack and behavior as baseline decisions." Then read `docs/_kit/QUICKSTART.md`.
+For an existing codebase, set "Situation: existing project" in `docs/PROJECT.md` and say instead: "This is an existing project. Run Stage 0 Adopt for the area my next change touches: <describe the change>." The agent surveys the code read-only, records what it finds as hypotheses you confirm, and documents only that area; it never rewrites your code or your own agent instruction files. Then read `docs/_kit/QUICKSTART.md`.
 
 ## Tool entry files
 

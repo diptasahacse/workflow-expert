@@ -31,7 +31,7 @@
 Every project document, one row each (`rules/05-documents.md` 5.5). Add the row when you create the file: that reserves the ID. Any agent that creates a document or changes its status updates this table in the same commit. The front matter in each file is the truth; if they differ, fix this table.
 
 Status: `draft`, `proposed`, `approved`, `superseded`, `abandoned`.
-Progress (after approval): requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`; otherwise `-`.
+Progress (after approval): requirements `implemented` / `verified`; tasks `ready` / `in progress` / `done` / `blocked`; baseline documents of an adopted area `adopted`; otherwise `-`.
 
 | ID | Title | Type | Status | Approved (date, by) | Progress | Path |
 |---|---|---|---|---|---|---|
