@@ -6,3 +6,7 @@ Entry kinds: **gap** (kit says nothing), **conflict** (two files disagree), **fr
 
 | # | Date | Stage | Kind | What happened / expected | Status |
 |---|---|---|---|---|---|
+| 1 | 2026-11-27 | Init | friction | Init asked approver and tie-breaker as separate micro-questions (Q3, Q3a), as a typed numbered menu. Expected: one confirmable settings bundle with defaults, interactive choice UI where the tool has one. | open |
+| 2 | 2026-11-27 | Init | friction | A free-text answer (a name) was offered as a numbered menu with "help me decide". Free-text fields should be plain questions. | open |
+| 3 | 2026-11-27 | Init | bug | The question example used a real personal name taken from context. Examples must be placeholders. | open |
+| 4 | 2026-11-27 | all | gap | `rules/09-working-with-user.md` 9.1 prescribes a text menu and never mentions tool-native choice UIs (for example Claude Code's question tool). | open |
