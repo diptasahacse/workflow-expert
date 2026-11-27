@@ -25,6 +25,7 @@ Rules: a vision states what, why, who and constraints only. Technology choices g
 
 **Outputs.**
 - `docs/visions/V-NNN-<slug>.md` (template `vision.md`)
+Each note takes its own next `N-` number (N-001, N-002, ...; never one number shared by several files; `rules/05-documents.md` 5.1).
 - `docs/visions/N-NNN-interview-log-<slug>.md` (`interview-log.md`), `N-NNN-assumptions-<slug>.md` (`assumptions.md`), `N-NNN-open-items-<slug>.md` (`open-items.md`)
 - `docs/visions/N-NNN-research-<slug>.md` (`research-note.md`, when the user approved research)
 - `docs/visions/N-NNN-release-note-<slug>.md` (full mode; outline from the vision template's "What users will see")

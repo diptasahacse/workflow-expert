@@ -2,7 +2,7 @@
 
 ### 5.1 IDs, numbering and file names
 
-File name: `<ID>-<slug>.md`, the slug in lowercase words joined by hyphens (`R-004-add-item.md`). Numbers have three digits (four after 999) and grow by one per prefix across the whole project, including subfolders. IDs are never reused, even for abandoned documents.
+File name: `<ID>-<slug>.md`, the slug in lowercase words joined by hyphens (`R-004-add-item.md`). Numbers have three digits (four after 999) and grow by one per prefix across the whole project, including subfolders. **One ID per file: every file takes its own next number, even when several files belong together (the four notes of one vision are N-001, N-002, N-003, N-004, not four times N-001).** IDs are never reused, even for abandoned documents.
 
 | Prefix | Document | Folder |
 |---|---|---|
