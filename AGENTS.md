@@ -174,13 +174,13 @@ rules/NN-<topic>.md           rules that apply across stages
 agents/<role>.md              one file per role
 skills/kit/<name>/SKILL.md    the kit's how-to guides (fixed)
 skills/project/<name>/SKILL.md   stack skills generated at Stage 3 (this project's)
-hooks/  mcps/                 optional examples (tool-specific, unverified)
+hooks/                        optional example hooks (tool-specific, unverified)
 docs/
   PROJECT.md                  project settings (approvers, languages, caps, tool adapters)
   INDEX.md                    route map + every document with status, approval, progress
   HANDOFF.md                  where work stopped and what is next
   _kit/                       kit material, not project state: templates/, project-types/,
-                              design-history/, QUICKSTART.md, GLOSSARY.md, FAQ.md,
+                              QUICKSTART.md, GLOSSARY.md, FAQ.md,
                               KIT-VERSION, KIT-CHANGELOG.md
   visions/       V-, N-       interviewer
   scenarios/     S-           interviewer

@@ -17,12 +17,11 @@ agents/               19 role files (interviewer, plan-author, implementer, revi
 skills/kit/           9 how-to guides (interviewing, decisions, requirements, tests, ...)
 skills/project/       stack skills generated at Stage 3 for your chosen technology
 hooks/                optional example hooks (one tool, unverified)
-mcps/                 optional MCP capability suggestions
 docs/
   PROJECT.md          your project settings: edit first
   INDEX.md            route map + every document, its status, approval and progress
   HANDOFF.md          where work stopped (updated on pause)
-  _kit/               kit material: templates/, project-types/, design-history/, QUICKSTART, GLOSSARY, FAQ, version
+  _kit/               kit material: templates/, project-types/, QUICKSTART, GLOSSARY, FAQ, version
   visions/ requirements/ plans/ decisions/ contracts/ tests/ risks/
   tasks/ scenarios/ changes/ evidence/      your project's documents
 ```
@@ -45,7 +44,7 @@ The documents in `docs/` are the state. Any agent in any tool can find where the
 
 ## Set up in a project
 
-1. Copy into the project root: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `stages/`, `rules/`, `agents/`, `skills/`, `docs/` (all of it). Optional: `hooks/`, `mcps/`. You may delete `docs/_kit/design-history/` and `docs/scenarios/tiny-vision.md` (the worked example).
+1. Copy into the project root: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `stages/`, `rules/`, `agents/`, `skills/`, `docs/` (all of it). Optional: `hooks/`. You may delete `docs/scenarios/tiny-vision.md` (the worked example).
 2. Edit `docs/PROJECT.md`: project name, new or existing project, interview language and document language (for example Bengali and English), approvers and tie-breaker, tech preferences, licence policy.
 3. Keep `docs/INDEX.md` empty (delete the example row comment if you like).
 4. Optional: install a hook from `hooks/` after checking it against your tool's current documentation.
@@ -76,4 +75,4 @@ On the first session the agent proposes the tool-specific files it needs (for ex
 - Rules are enforced by instructions, your reviews, the agent's self-check and the documentation audit; no program checks them.
 - Approval is recorded from the conversation; it is not a signature.
 - Hooks are unverified examples for one tool.
-- The kit has not yet been run end to end on a real project. See `rules/12-known-limitations.md` and `docs/_kit/design-history/gap-audit-2026-11-27.md`.
+- The kit has not yet been run end to end on a real project. See `rules/12-known-limitations.md`.

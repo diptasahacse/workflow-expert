@@ -26,6 +26,6 @@ Tool behavior changes between versions. Everything below is marked **unverified*
 ## Rules
 
 - Generating an adapter is a setup action, not a project decision, but still needs the user's "yes" once.
-- Never add hooks, MCP servers or permissions during setup. Those need a decision (`rules/07-rules.md` 7.2); examples are in `hooks/` and `mcps/`.
+- Never add hooks, MCP servers or permissions during setup. Those need a decision (`rules/07-rules.md` 7.2, 7.3); hook examples are in `hooks/`.
 - When a project skill is added at Stage 3 or a role changes, regenerate the copies and commit them with that change.
 - If the tool cannot run separate agents, say so once: roles run as fresh passes, which is weaker isolation (`rules/12-known-limitations.md`).

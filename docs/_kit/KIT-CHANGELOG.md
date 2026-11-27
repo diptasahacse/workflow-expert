@@ -9,6 +9,7 @@ Versioning: **major** when a stage, status, ID prefix, front matter field or rul
 - Skills split: `skills/kit/` (fixed) and `skills/project/` (stack skills generated at Stage 3).
 - Kit material moved to `docs/_kit/` (templates, project-types, design-history, QUICKSTART, GLOSSARY, FAQ, KIT-VERSION, KIT-CHANGELOG). `docs/` root keeps only PROJECT, INDEX, HANDOFF and the document folders.
 - `docs/INDEX.md` gains a "where things live" route map above the document list.
+- Removed `docs/_kit/design-history/` (old design spec and gap audit; kept in git history) and `mcps/` (generic suggestions; the dependency rule 7.3 already covers MCP servers).
 
 ## 0.2.0 (2026-11-27)
 - Removed leftovers of the dropped program-based approach; design history moved to `docs/_kit/design-history/`.
