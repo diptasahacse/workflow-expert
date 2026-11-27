@@ -15,6 +15,8 @@
 6. **Rolling wave:** full specs for the current and next slice, outlines for later ones.
 7. High-risk tasks get an independent review. The user reads high-risk specs plus a sample, then approves.
 
+**Multi-part projects.** Every task has a `part`; a change across two parts is two tasks. Order is producer first: a consumer task `depends_on` the producer task that implements the contract version it needs. Waves may span parts. Creating a repository or CI is a human or external task node like any other.
+
 **Outputs.** `docs/tasks/TK-NNN-<slug>.md` (template `task.md`); the order and waves in a `TK-NNN-order-<slice>.md` overview.
 
 **Done when.**

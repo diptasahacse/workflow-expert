@@ -27,5 +27,6 @@ Tool behavior changes between versions. Everything below is marked **unverified*
 
 - Generating an adapter is a setup action, not a project decision, but still needs the user's "yes" once.
 - Never add hooks, MCP servers or permissions during setup. Those need a decision (`rules/07-rules.md` 7.2, 7.3); hook examples are in `hooks/`.
+- Multi-part projects: run the setup once in the workflow home and once in each part repository you work in; a part repository's adapters are generated from the workflow home's `agents/` and `skills/` (`rules/13-multi-part.md` 13.5).
 - When a project skill is added at Stage 3 or a role changes, regenerate the copies and commit them with that change.
 - If the tool cannot run separate agents, say so once: roles run as fresh passes, which is weaker isolation (`rules/12-known-limitations.md`).

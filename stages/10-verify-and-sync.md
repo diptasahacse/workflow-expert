@@ -17,6 +17,8 @@
 8. **Retrospective:** propose changes to skills, golden examples or this workflow as decisions.
 9. **Outcome review** (later, on a date agreed with the user): compare real behavior with targets and the vision's success measures; misses open new visions, change requests or risk updates.
 
+**Multi-part projects.** The full run includes contract tests between parts and the cross-part end-to-end checks (`e2e/` in the workflow home by default), run against the versions that will ship together. The evidence pack lists the commit range per part. Release providers before consumers.
+
 **Outputs.** `docs/evidence/E-NNN-<slice>.md` (template `evidence-pack.md`, kind `slice`); release notes; INDEX progress updates.
 
 **Done when.**

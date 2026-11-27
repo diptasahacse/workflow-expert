@@ -103,6 +103,9 @@ The user decides stack and conventions at Stage 3 P1. Plan a walking skeleton fi
 Run **Stage 0 Adopt** (`stages/00-adopt.md`) for the area the next change touches, before Stage 1. In short: a read-only survey, baseline decisions you confirm, a scoped area, baseline requirements and contracts marked as hypotheses with confidence, existing tests mapped and characterization tests added, known debt listed, no code changed.
 
 Rules that hold for the whole project: adoption is incremental (document only what you touch); add workflow headers and tags only to files a task touches; use `agents/impact-analyst.md` on the touched area (callers, data, tests, deployments); existing rule violations are known debt and only new or worse ones fail.
+### Several parts or repositories
+One workflow runs a single project, a monorepo of many parts, or a workflow home plus separate part repositories. Follow `rules/13-multi-part.md`: record the layout and a parts list in `docs/PROJECT.md`, give every task a `part`, give every contract a `provider` and `consumers`, and order tasks producer first. Separate part repositories get a short pointer `AGENTS.md` (`docs/_kit/templates/part-repo-pointer.md`).
+
 ### Solo or team
 Approvers are listed in `docs/PROJECT.md`.
 - **Solo:** the one approver approves everything.

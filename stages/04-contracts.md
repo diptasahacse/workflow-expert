@@ -17,6 +17,8 @@
 8. **Rolling wave:** foundation and shared contracts complete first; slice contracts just before each slice, checked against earlier ones.
 9. Existing projects: recover as-is contracts as hypotheses with confidence, confirmed by tests, as the baseline for breaking-change checks.
 
+**Multi-part projects.** Every contract names its `provider` part and its `consumers`. A boundary between two parts is always a contract; a breaking change names every consumer part and the order in which they migrate.
+
 **Outputs.** `docs/contracts/C-NNN-<slug>.md` (template `contract.md`; kinds: api, schema, event, integration, module, config, ui, inventory, standard). A machine-readable spec sits next to it with the same ID (`C-NNN-<slug>.openapi.yaml`).
 
 **Done when.**

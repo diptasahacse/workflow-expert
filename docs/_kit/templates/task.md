@@ -7,6 +7,7 @@ traces: [<R-NNN>, <D-NNN>, <C-NNN>, <T-NNN>]
 type: <feature-code | migration | config | dependency | scaffold | test-support | doc-sync | risk-mitigation | runbook | spike>
 depends_on: []
 where: []
+part: <part name from the Parts list in docs/PROJECT.md; "-" in a single-part project>
 risk: <low | medium | high>
 assignee: <agent role or person>
 ---

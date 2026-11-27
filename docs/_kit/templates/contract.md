@@ -6,6 +6,8 @@ approved:
 traces: [<R-NNN>, <D-NNN>]
 version: 1
 kind: <api | schema | event | integration | module | config | ui | inventory | standard>
+provider: <part that implements it; "-" in a single-part project>
+consumers: []
 supersedes: []
 ---
 

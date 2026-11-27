@@ -12,7 +12,7 @@ A plain-file development workflow that makes any AI coding agent work like a car
 AGENTS.md             the router (auto-read by most tools): rules that always apply, stage/role/skill map, where everything is
 CLAUDE.md GEMINI.md   entry files: import AGENTS.md with @AGENTS.md
 stages/               one guide per stage (read only when working in that stage)
-rules/                cross-stage rules: documents, approval and change, safety, lanes, user dialogue, tool setup
+rules/                cross-stage rules: documents, approval and change, safety, lanes, user dialogue, tool setup, multi-part projects
 agents/               19 role files (interviewer, plan-author, implementer, reviewers, ...)
 skills/kit/           9 how-to guides (interviewing, decisions, requirements, tests, ...)
 skills/project/       stack skills generated at Stage 3 for your chosen technology
@@ -64,6 +64,10 @@ For an existing codebase, set "Situation: existing project" in `docs/PROJECT.md`
 | Tools that do not read `AGENTS.md` | Point the tool's project-instruction setting at `AGENTS.md`, or start each session with "Read AGENTS.md fully." | Verify against your tool's current docs. |
 
 On the first session the agent proposes the tool-specific files it needs (for example `.claude/agents/` for Claude Code) and creates them after your one "yes": see `rules/10-tool-setup.md`. Whatever the tool, the first-session sentence above always works.
+
+## Many parts or repositories
+
+One workflow runs a single project, a monorepo with several parts, or a product whose services and apps live in separate repositories. Record a **parts list** in `docs/PROJECT.md`; keep one **workflow home** that holds the kit and all design documents; give separate part repositories a short pointer `AGENTS.md` (template `docs/_kit/templates/part-repo-pointer.md`). Tasks carry a `part`, contracts a `provider` and `consumers`, and tasks are ordered producer first. Details, three layouts and the cross-repo commit routine: `rules/13-multi-part.md`.
 
 ## Upgrading and extending
 

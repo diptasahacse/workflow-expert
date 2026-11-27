@@ -7,6 +7,8 @@ Edit this file when you set up the kit in a project. Agents read it at the start
 | Project name | `<name>` | |
 | Project type(s) | `<to be decided at Stage 3 P1>` | See `docs/_kit/project-types/README.md`. |
 | Situation | `<new project / existing project>` | Existing: run Stage 0 Adopt (`stages/00-adopt.md`) for each area before changing it. |
+| Layout | `<single project / monorepo with several parts / workflow home plus separate part repos>` | See `rules/13-multi-part.md`. Decided at Stage 3 (Stage 0 for an existing project). |
+| Parts | `<name, type, location; one per line, or "single part">` | For example `shop-api, service, ../shop-api`. Adding or moving a part is a decision. |
 | Interview language | `<e.g. Bengali, English, or "match the user">` | Questions are asked in this language. |
 | Document language | `<e.g. English>` | Free text in documents. Field names, IDs and statuses stay in English. |
 | Approvers | `<name (role)>` | Solo: one name. Team: list per document type if they differ. |
@@ -20,4 +22,4 @@ Edit this file when you set up the kit in a project. Agents read it at the start
 | Production access for agents | `none` | Agents never hold production credentials. |
 | Hooks installed | `<none / list>` | See `hooks/README.md`. |
 | Tool adapters | `<none yet: the agent proposes them on the first session, see rules/10-tool-setup.md>` | Tool, kit version and files created. |
-| Kit version | `0.4.0` | From `docs/_kit/KIT-VERSION` when the kit was copied. |
+| Kit version | `0.5.0` | From `docs/_kit/KIT-VERSION` when the kit was copied. |

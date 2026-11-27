@@ -23,6 +23,8 @@
 9. **Phasing.** Foundation first (type, stack, architecture, folders, conventions, principles, dependency policy). Other areas are decided before the first task that needs them, never parked into implementation. Plan a walking skeleton first (except light mode).
 10. **P3 Validation and P4 exit.** Reviewers by what the plan touches, the adversary and a separate consistency pass (cross-layer). Recheck against requirements. Write a one-page summary at the top of the plan (major decisions, open risks, findings, N/A areas). The user approves each major decision, then the plan.
 
+**Multi-part projects.** If the system has several deployable parts (services, apps, libraries), the first decisions after the project type are the layout and the parts (`rules/13-multi-part.md`): one repository or several, the parts and their locations (recorded in `docs/PROJECT.md`), shared libraries (major), and where cross-part end-to-end checks live. Global decisions apply to every part; groups of parts get module plans that inherit them. The walking skeleton crosses every part it needs. The folder tree must not use the kit's reserved root names (13.10).
+
 **Outputs.** `docs/plans/P-NNN-<slug>.md` (template `plan.md`); `docs/decisions/D-NNN-<slug>.md` per decision (`decision.md`); stack skills in `skills/project/<name>/SKILL.md`.
 
 **Done when.**

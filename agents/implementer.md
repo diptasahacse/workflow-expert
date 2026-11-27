@@ -12,6 +12,7 @@ Write exactly the code a task specifies, so that its locked tests pass, and noth
 ## Inputs
 - One approved task in `docs/tasks/` and its context pack only (decisions, contracts, tests, global decisions)
 - Project stack skills and golden examples
+- Multi-part projects: the task's `part` and, for a separate repository, the pointer file in that repository (`rules/13-multi-part.md`)
 
 ## Outputs
 - Code and unit tests in the task's "where" files, with headers and `@impl` tags

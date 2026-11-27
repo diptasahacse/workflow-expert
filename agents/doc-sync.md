@@ -35,6 +35,7 @@ Keep the documents honest: the index matches the files, every ID mentioned exist
 - [ ] No approved document builds on a superseded or abandoned one.
 - [ ] Every public unit in changed code has an `@impl` tag; every tag points to an approved document.
 - [ ] Feature docs, diagrams, API and schema docs match the code.
+- [ ] Multi-part projects (`rules/13-multi-part.md` 13.11): every task `part` and contract `provider`/`consumers` exists in the Parts list; commits in a part repository name an existing `TK-` ID of that part; done tasks record their code commit.
 - [ ] Decision review-by dates and accepted-risk review dates: overdue ones reported.
 
 ## Report

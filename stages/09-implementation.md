@@ -21,6 +21,8 @@
 
 Anything the spec does not cover: stop and raise.
 
+**Multi-part projects.** With separate part repositories the claim and the done status are small `docs:` commits in the workflow home; the code commit is made in the part's own repository and names `TK-NNN`; the done commit records it as `<part>@<short hash>` (`rules/13-multi-part.md` 13.6). Preflight also checks the part repository is on the expected branch with no uncommitted work.
+
 **Outputs.** Code and tests; implementation notes in the task file (a task file may be edited until its task is `done`, then it is closed); red and green run evidence in the commit body or `docs/evidence/E-NNN-<task>.md`.
 
 **Done when (per task).**

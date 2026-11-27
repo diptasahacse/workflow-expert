@@ -41,13 +41,13 @@ traces: [V-001]        # IDs this document comes from
 | Plan | `size` (light/full) |
 | Requirement | `priority` (must/should/could), `actor`, `verification` (test/inspection/demonstration/analysis/external-audit), `slice` |
 | Decision | `tier` (major/minor), `reversibility` (reversible/costly/irreversible), `depends_on`, `supersedes`, `review_by` |
-| Contract | `version`, `kind` (api/schema/event/integration/module/config/ui/inventory/standard) |
+| Contract | `version`, `kind` (api/schema/event/integration/module/config/ui/inventory/standard), `provider` and `consumers` (parts; multi-part projects) |
 | Test plan | `locked` (yes/no), `test_files` (list) |
 | Risk register | `scale` (where the rating anchors are) |
-| Task | `type`, `depends_on`, `where` (list of files), `risk` (low/medium/high), `assignee` |
+| Task | `type`, `depends_on`, `where` (list of files, relative to the part root), `risk` (low/medium/high), `assignee`, `part` (multi-part projects: `rules/13-multi-part.md`) |
 | Change request | `affects` (list), `kind` (change/test-defect) |
 | Evidence pack | `kind` (slice/task/readiness), `commits` |
-| Baseline document (Stage 0, any type) | `baseline: yes`, `confidence` (high/medium/low), `covers` (list of files or folders the document describes) |
+| Baseline document (Stage 0, any type) | `baseline: yes`, `confidence` (high/medium/low), `covers` (list of files or folders the document describes; `part:path` in multi-part projects) |
 | Any replaced document | `superseded_by` |
 
 Field names, IDs and status values stay in English; free text uses the document language (9.5).

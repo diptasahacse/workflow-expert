@@ -3,6 +3,11 @@
 Changes to the workflow kit itself, not to your project. The current version is in `docs/_kit/KIT-VERSION`.
 Versioning: **major** when a stage, status, ID prefix, front matter field or rule changes meaning; **minor** for new guidance or files; **patch** for wording.
 
+## 0.5.0 (2026-11-27)
+- New `rules/13-multi-part.md`: one workflow for a single project, a monorepo of several parts, or a workflow home plus separate part repositories. Parts list in `docs/PROJECT.md` (new `Layout` and `Parts` rows), `part` field on tasks, `provider` and `consumers` on contracts, `part:path` in baseline `covers`, producer-first task order, two-commit task bookkeeping across repositories, end-to-end checks in the workflow home, reserved root names, doc-sync checks.
+- New template `docs/_kit/templates/part-repo-pointer.md` for part repositories; `AGENTS.md` 3.1 step 0 follows a pointer file to the workflow home.
+- Multi-part notes added to Stages 3, 4, 7, 9 and 10, the `implementer` and `doc-sync` roles, tool setup, quickstart, project types and README.
+
 ## 0.4.0 (2026-11-27)
 - New Stage 0 Adopt (`stages/00-adopt.md`): bring an existing project under the workflow incrementally, one area at a time (read-only survey, baseline decisions, scoped area, baseline vision/requirements/contracts as hypotheses with confidence, test mapping and characterization tests, known debt). Next-step table and stage map in `AGENTS.md` route to it.
 - Front matter for baseline documents (`baseline`, `confidence`, `covers`) and the INDEX progress value `adopted`.

@@ -94,6 +94,7 @@ Adapter files are generated copies of the sources in `agents/` and `skills/`. Th
 
 Run it at the start of every session, when the user says "where are we?" or "resume", and whenever you are unsure what to do next.
 
+0. If this repository's `AGENTS.md` is a **pointer file** (it names a workflow home elsewhere), read the workflow home's `AGENTS.md` first and do everything below there (`rules/13-multi-part.md`); you work only on tasks for this repository's part.
 1. Read this file, `docs/PROJECT.md` and `docs/HANDOFF.md`.
 2. Read `docs/INDEX.md` (the map of where everything lives, and the list of every document).
 3. Confirm the index against the files: list the docs folders; every file must have a row and every row a file; each row's status must equal the file's front matter. The front matter is the truth. Fix index rows (a `docs:` commit) and tell the user what you fixed.
@@ -162,8 +163,9 @@ Section numbers (for example "7.5") are stable and are used across all files. Fi
 | Tool setup per AI tool | `rules/10-tool-setup.md` |
 | 11 Maintaining the kit: version, upgrade, adding roles and skills | `rules/11-kit-maintenance.md` |
 | 12 Known limitations | `rules/12-known-limitations.md` |
+| 13 Multi-part projects: several services, apps or repositories; parts list; pointer files; cross-repo tasks and order | `rules/13-multi-part.md` |
 
-Read the rules files when the task needs them. Always read `rules/07-rules.md` before the first implementation task and `rules/09-working-with-user.md` before the first interview.
+Read `rules/13-multi-part.md` whenever `docs/PROJECT.md` lists more than one part or a pointer file sends you to another repository. Read the rules files when the task needs them. Always read `rules/07-rules.md` before the first implementation task and `rules/09-working-with-user.md` before the first interview.
 
 ## 10. Folder map and who writes where
 
