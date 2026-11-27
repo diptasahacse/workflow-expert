@@ -66,7 +66,7 @@ For an existing codebase, set "Situation: existing project" in `docs/PROJECT.md`
 | Codex CLI, Cursor, Copilot and other tools that read `AGENTS.md` | `AGENTS.md` (the workflow itself) | Verify against your tool's current docs. |
 | Tools that do not read `AGENTS.md` | Point the tool's project-instruction setting at `AGENTS.md`, or start each session with "Read AGENTS.md fully." | Verify against your tool's current docs. |
 
-On the first session the agent proposes the tool-specific files it needs (for example `.claude/agents/` for Claude Code) and creates them after your one "yes": see `rules/10-tool-setup.md`. Whatever the tool, the first-session sentence above always works.
+On the first session the agent prepares itself the way its own tool expects (the kit lists no tools) and creates any files needed after your one "yes": see `rules/10-tool-setup.md`. Whatever the tool, the first-session sentence above always works.
 
 ## Many parts or repositories
 
