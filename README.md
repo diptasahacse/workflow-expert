@@ -3,15 +3,14 @@
 A plain-file development workflow that makes any AI coding agent work like a careful engineer: understand the idea fully, write testable requirements, plan with you, fix the contracts, write tests first, review risks, split the work into small tasks, then build and verify. The agent asks before every consequential choice, never approves its own work, and ties everything back to the documents it came from.
 
 - **For:** anyone building with an AI agent, solo or in a team, on any kind of project (web, mobile, command-line, library, data, embedded, ML, game, desktop, infrastructure, documentation).
-- **What it is:** markdown files only. No program to install. The agent reads `AGENT.md` and follows it.
+- **What it is:** markdown files only. No program to install. The agent reads `AGENTS.md` and follows it.
 - **Version:** see `docs/_kit/KIT-VERSION` and `docs/_kit/KIT-CHANGELOG.md`.
 
 ## Folder map
 
 ```
-AGENT.md              the router: rules that always apply, stage/role/skill map, where everything is
-CLAUDE.md GEMINI.md   entry files: import AGENT.md with @AGENT.md
-AGENTS.md             entry file for tools that read AGENTS.md
+AGENTS.md             the router (auto-read by most tools): rules that always apply, stage/role/skill map, where everything is
+CLAUDE.md GEMINI.md   entry files: import AGENTS.md with @AGENTS.md
 stages/               one guide per stage (read only when working in that stage)
 rules/                cross-stage rules: documents, approval and change, safety, lanes, user dialogue, tool setup
 agents/               19 role files (interviewer, plan-author, implementer, reviewers, ...)
@@ -46,13 +45,13 @@ The documents in `docs/` are the state. Any agent in any tool can find where the
 
 ## Set up in a project
 
-1. Copy into the project root: `AGENT.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `stages/`, `rules/`, `agents/`, `skills/`, `docs/` (all of it). Optional: `hooks/`, `mcps/`. You may delete `docs/_kit/design-history/` and `docs/scenarios/tiny-vision.md` (the worked example).
+1. Copy into the project root: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `stages/`, `rules/`, `agents/`, `skills/`, `docs/` (all of it). Optional: `hooks/`, `mcps/`. You may delete `docs/_kit/design-history/` and `docs/scenarios/tiny-vision.md` (the worked example).
 2. Edit `docs/PROJECT.md`: project name, new or existing project, interview language and document language (for example Bengali and English), approvers and tie-breaker, tech preferences, licence policy.
 3. Keep `docs/INDEX.md` empty (delete the example row comment if you like).
 4. Optional: install a hook from `hooks/` after checking it against your tool's current documentation.
 5. Commit: `docs: add workflow kit <version>`.
 6. Open your AI tool in the project and say:
-   > Read AGENT.md fully. Run the "where are we?" procedure. My idea is: <your idea in your own words>.
+   > Read AGENTS.md fully. Run the "where are we?" procedure. My idea is: <your idea in your own words>.
 
 For an existing codebase, add: "This is an existing project; start by recording the current stack and behavior as baseline decisions." Then read `docs/_kit/QUICKSTART.md`.
 
@@ -60,10 +59,10 @@ For an existing codebase, add: "This is an existing project; start by recording 
 
 | Tool | Entry file | Status |
 |---|---|---|
-| Claude Code | `CLAUDE.md` (imports `AGENT.md` via `@AGENT.md`) | Import syntax used by the kit author; verify against your tool's current docs. |
+| Claude Code | `CLAUDE.md` (imports `AGENTS.md` via `@AGENTS.md`) | Import syntax used by the kit author; verify against your tool's current docs. |
 | Gemini CLI | `GEMINI.md` (same import) | Verify against your tool's current docs. |
-| Codex CLI and other tools that read `AGENTS.md` | `AGENTS.md` (asks the agent to read `AGENT.md`) | Verify against your tool's current docs. |
-| Cursor, GitHub Copilot, others | Point the tool's project-instruction setting at `AGENT.md`, or start each session with "Read AGENT.md fully." | Verify against your tool's current docs. |
+| Codex CLI, Cursor, Copilot and other tools that read `AGENTS.md` | `AGENTS.md` (the workflow itself) | Verify against your tool's current docs. |
+| Tools that do not read `AGENTS.md` | Point the tool's project-instruction setting at `AGENTS.md`, or start each session with "Read AGENTS.md fully." | Verify against your tool's current docs. |
 
 On the first session the agent proposes the tool-specific files it needs (for example `.claude/agents/` for Claude Code) and creates them after your one "yes": see `rules/10-tool-setup.md`. Whatever the tool, the first-session sentence above always works.
 

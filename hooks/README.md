@@ -1,6 +1,6 @@
 # Hooks (optional)
 
-A hook is a small script your AI tool runs automatically before or after an action (for example before it edits a file). Hooks turn some of the rules in `AGENT.md` from instructions into actual blocks. They are **optional**: the workflow works without them, because the user reviews every stage.
+A hook is a small script your AI tool runs automatically before or after an action (for example before it edits a file). Hooks turn some of the rules in `AGENTS.md` from instructions into actual blocks. They are **optional**: the workflow works without them, because the user reviews every stage.
 
 **Hook formats differ per tool**, and many tools have none. Nothing here was verified against every tool's current documentation. Treat every file in this folder as an **example**: read your tool's hooks documentation, adapt, and test before relying on it.
 
@@ -17,7 +17,7 @@ The last two can also be plain git pre-commit hooks, which work with every AI to
 
 ## Without any hook: the pre-commit reminder
 
-`AGENT.md` section 6.2 asks the agent, before each commit, to list the staged files (`git diff --cached --name-only`) and confirm that no `approved` document under `docs/` changed, unless the commit is the approval itself or an approved supersede. You can do the same check by hand before you accept a commit.
+`AGENTS.md` section 6.2 asks the agent, before each commit, to list the staged files (`git diff --cached --name-only`) and confirm that no `approved` document under `docs/` changed, unless the commit is the approval itself or an approved supersede. You can do the same check by hand before you accept a commit.
 
 ## Examples in this folder
 

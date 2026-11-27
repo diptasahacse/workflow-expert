@@ -1,6 +1,6 @@
 # Project settings
 
-Edit this file when you set up the kit in a project. Agents read it at the start of every session (`AGENT.md` section 3). It is a setting file, not a staged document: it has no ID and needs no approval, but agents never edit it without the user's say-so.
+Edit this file when you set up the kit in a project. Agents read it at the start of every session (`AGENTS.md` section 3). It is a setting file, not a staged document: it has no ID and needs no approval, but agents never edit it without the user's say-so.
 
 | Setting | Value | Notes |
 |---|---|---|

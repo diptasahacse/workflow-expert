@@ -1,6 +1,6 @@
 # Project types and project situations
 
-Reference for `AGENT.md` sections 1 and 4. The stages never change; what changes is what each stage must ask about and record. At Stage 3 step P1 the project type is recorded as a decision; read the matching section below at Stages 2, 3, 5, 6 and 10. A project can be more than one type (a web service plus a mobile app): use every matching section.
+Reference for `AGENTS.md` sections 1 and 4. The stages never change; what changes is what each stage must ask about and record. At Stage 3 step P1 the project type is recorded as a decision; read the matching section below at Stages 2, 3, 5, 6 and 10. A project can be more than one type (a web service plus a mobile app): use every matching section.
 
 Each section lists what changes in: **Requirements** (Stage 2), **Quality targets**, **Architecture** (Stage 3 pattern candidates), **Tests** (Stage 5), **Risks** (Stage 6), **Release and verify** (Stage 10). Patterns named here are candidates to rate with the user, never defaults.
 
@@ -114,5 +114,5 @@ Approvers are listed in `docs/PROJECT.md`.
 - An agent never approves, and a person never approves their own review finding as resolved on another person's behalf.
 
 ### Small or large
-- **Small:** light mode (defined per stage in `AGENT.md` section 4). Same gates, shorter documents.
+- **Small:** light mode (defined per stage in `AGENTS.md` section 4). Same gates, shorter documents.
 - **Large:** split the vision into parts with their own visions (`V-001` platform, `V-002` billing, ...), or one vision with modules. Write one project plan with global decisions and module plans that inherit it. Use subfolders per module (`docs/requirements/billing/`). Contracts and tasks follow rolling waves: full detail for the current and next slice only.

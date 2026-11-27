@@ -5,7 +5,7 @@ description: Use when an approved document must change - open a change request, 
 
 # Change request
 
-Approved documents are never edited. Every change to one goes through a change request (CR) in `docs/changes/CR-NNN-<slug>.md` (template `docs/_kit/templates/change-request.md`). The steps C1-C10 are in `AGENT.md` section 6.
+Approved documents are never edited. Every change to one goes through a change request (CR) in `docs/changes/CR-NNN-<slug>.md` (template `docs/_kit/templates/change-request.md`). The steps C1-C10 are in `AGENTS.md` section 6.
 
 ## When
 

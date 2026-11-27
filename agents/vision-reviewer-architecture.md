@@ -12,7 +12,7 @@ Check that a vision is complete and clear enough to plan from, and that nothing 
 ## Inputs
 - The vision and its notes in `docs/visions/`, its scenarios in `docs/scenarios/`
 - Other visions and approved decisions
-- `AGENT.md` Stage 1
+- `AGENTS.md` Stage 1
 
 ## Outputs
 Findings in the conversation. No documents.

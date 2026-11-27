@@ -1,21 +1,21 @@
 # Quickstart
 
-One page. The full rules are in `AGENT.md`.
+One page. The full rules are in `AGENTS.md`.
 
 ## How do I start?
 1. Set up the kit (`README.md`, "Set up in a project").
 2. Fill in `docs/PROJECT.md`: name, languages, approvers, tech preferences.
 3. Open your AI tool in the project folder and say:
-   > Read AGENT.md fully. Then tell me where the project stands and what you propose next. My idea is: <your idea in your own words>.
+   > Read AGENTS.md fully. Then tell me where the project stands and what you propose next. My idea is: <your idea in your own words>.
 
 ## What stage am I in?
-Ask **"Where are we?"** The agent runs the procedure in `AGENT.md` section 3 and answers in three lines: current stage, what is blocked, what it proposes. To check yourself, open `docs/INDEX.md` and find the earliest document type that is not `approved`.
+Ask **"Where are we?"** The agent runs the procedure in `AGENTS.md` section 3 and answers in three lines: current stage, what is blocked, what it proposes. To check yourself, open `docs/INDEX.md` and find the earliest document type that is not `approved`.
 
 | You see in `docs/INDEX.md` | You are in |
 |---|---|
 | no documents | Stage 1 Vision |
 | vision approved, requirements not approved | Stage 2 Requirements |
-| each type approved in order | the next stage (full table in `AGENT.md` section 3.2) |
+| each type approved in order | the next stage (full table in `AGENTS.md` section 3.2) |
 | tasks `ready` or `in progress` | Stage 9 Implementation |
 
 ## What do I do next?
@@ -31,4 +31,4 @@ Say what you want changed. The agent opens a change request (`docs/changes/CR-NN
 Say **"pause"**. The agent updates `docs/HANDOFF.md` (where it stopped, what is next, open questions) and commits. Next session, in any tool, say **"resume"**.
 
 ## Check consistency
-Say **"run the documentation audit"** at any time. The agent runs the checklist in `AGENT.md` section 6.6 and reports differences. It fixes the index; it never edits approved documents.
+Say **"run the documentation audit"** at any time. The agent runs the checklist in `AGENTS.md` section 6.6 and reports differences. It fixes the index; it never edits approved documents.

@@ -1,6 +1,6 @@
 # Handoff note
 
-Updated at every pause and session end (`AGENT.md` section 3.3), and committed with the work. It is a working note, not a staged document: no ID, no approval. The documents and `docs/INDEX.md` stay the truth; this note only says where to pick up.
+Updated at every pause and session end (`AGENTS.md` section 3.3), and committed with the work. It is a working note, not a staged document: no ID, no approval. The documents and `docs/INDEX.md` stay the truth; this note only says where to pick up.
 
 - **Date and tool:** <YYYY-MM-DD, tool used>
 - **Stage and step:** <for example "Stage 2 Requirements, step 4 quality targets">

@@ -41,7 +41,7 @@ decision in docs/decisions/. No exact shapes (contracts), test cases or threat m
 | Security approach | <D-NNN> |
 | Error handling | <D-NNN> |
 | Testing strategy | <D-NNN> |
-| <...see AGENT.md Stage 3 list> | <...> |
+| <...see AGENTS.md Stage 3 list> | <...> |
 
 ## Design principles
 - <principle> (D-NNN)

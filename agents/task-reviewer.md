@@ -33,7 +33,7 @@ Make sure each task can be done without guessing, and, at the readiness gate, th
 - [ ] Order has no cycles; waves share no files.
 
 ## Checklist (readiness gate)
-Run every check listed in `AGENT.md` Stage 8; for each, record pass or fail, the source document, and the stage to return to. List what could not be checked.
+Run every check listed in `AGENTS.md` Stage 8; for each, record pass or fail, the source document, and the stage to return to. List what could not be checked.
 
 ## Report
 Findings: severity (blocker / important / minor), location (task ID and field), evidence, the requirement or decision concerned, next action. Gate: the readiness report.

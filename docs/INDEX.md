@@ -4,10 +4,10 @@
 
 | What | Where |
 |---|---|
-| The workflow (read first) | `AGENT.md` |
+| The workflow (read first) | `AGENTS.md` |
 | Stage guides | `stages/01-vision.md` ... `stages/10-verify-and-sync.md` |
 | Cross-stage rules | `rules/` (documents, approval and change, rules, size and lanes, working with the user, tool setup, kit maintenance) |
-| Roles | `agents/<role>.md` (list in `AGENT.md` section 2) |
+| Roles | `agents/<role>.md` (list in `AGENTS.md` section 2) |
 | Kit skills / project skills | `skills/kit/<name>/SKILL.md` / `skills/project/<name>/SKILL.md` |
 | Templates | `docs/_kit/templates/<template>.md` |
 | Project type notes, quickstart, glossary, FAQ, kit version | `docs/_kit/` |

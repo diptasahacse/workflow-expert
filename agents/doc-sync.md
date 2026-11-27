@@ -29,7 +29,7 @@ Keep the documents honest: the index matches the files, every ID mentioned exist
 - Edit code.
 
 ## Checklist
-- [ ] Run the documentation audit checklist in `AGENT.md` section 6.6 (index rows match files and front matter, every ID exists).
+- [ ] Run the documentation audit checklist in `AGENTS.md` section 6.6 (index rows match files and front matter, every ID exists).
 - [ ] Index status equals the file's front matter status.
 - [ ] Every ID in `traces`, `depends_on`, `supersedes`, `superseded_by` and code tags exists.
 - [ ] No approved document builds on a superseded or abandoned one.

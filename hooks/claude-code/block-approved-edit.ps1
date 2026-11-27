@@ -17,7 +17,7 @@ for ($i = 1; $i -lt $lines.Count; $i++) {
     $line = $lines[$i].TrimEnd()
     if ($line -eq '---') { break }
     if ($line -match '^status:\s*approved\s*(#.*)?$') {
-        [Console]::Error.WriteLine("Blocked: $path has status: approved. Approved documents are never edited. Open a change request in docs/changes/ (AGENT.md section 6), or ask the user to make this edit.")
+        [Console]::Error.WriteLine("Blocked: $path has status: approved. Approved documents are never edited. Open a change request in docs/changes/ (rules/06-approval-change-audit.md), or ask the user to make this edit.")
         exit 2
     }
 }

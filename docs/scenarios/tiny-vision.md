@@ -9,7 +9,7 @@ This walks a tiny made-up idea through the first stages in plain steps. It shows
 **User:** "I want an app for a shared shopping list for my family."
 
 **Expected:**
-- The agent reads `AGENT.md` and `docs/INDEX.md`, finds no documents, and says it will start Stage 1 Vision.
+- The agent reads `AGENTS.md` and `docs/INDEX.md`, finds no documents, and says it will start Stage 1 Vision.
 - It does not propose a framework, database or folder layout.
 
 ## V1 Intake and V2 Match

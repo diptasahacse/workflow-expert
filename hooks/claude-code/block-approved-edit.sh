@@ -19,7 +19,7 @@ status=$(awk '
 ' "$path")
 
 if [ "$status" = "approved" ]; then
-  echo "Blocked: $path has status: approved. Approved documents are never edited. Open a change request in docs/changes/ (AGENT.md section 6), or ask the user to make this edit." >&2
+  echo "Blocked: $path has status: approved. Approved documents are never edited. Open a change request in docs/changes/ (rules/06-approval-change-audit.md), or ask the user to make this edit." >&2
   exit 2
 fi
 exit 0

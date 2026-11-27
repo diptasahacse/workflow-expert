@@ -10,7 +10,7 @@ stage: 1 Vision (reviewer), change flow C1-C3
 Find everything an idea or change affects: existing visions, requirements, decisions, contracts, tests, tasks and code. Nothing affected is missed and nothing unaffected is redone.
 
 ## Inputs
-- `AGENT.md` (section 6, change flow)
+- `AGENTS.md` (section 6, change flow)
 - `docs/INDEX.md` and all docs folders
 - Code headers and `@impl` tags (search the repository for IDs)
 
